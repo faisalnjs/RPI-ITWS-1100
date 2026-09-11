@@ -46,6 +46,14 @@ img {
     margin-bottom: 0.5em;
 }
 
+.groups {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2em;
+}
+
 .group {
     display: flex;
     flex-direction: column;
@@ -53,7 +61,7 @@ img {
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5em;
+    gap: 0.75em;
 
     h2 {
         transition: all 0.5s ease-in-out;
@@ -65,6 +73,10 @@ img {
             margin-top: -1em;
             transition: all 0.5s ease-in-out;
         }
+    }
+
+    &:has(.items:empty) {
+        display: none;
     }
 }
 

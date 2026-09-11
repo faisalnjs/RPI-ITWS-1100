@@ -8,7 +8,7 @@ for (let i = 0; i < 100; i++) {
                 const link = document.createElement('a');
                 link.href = `./lab${String(i).padStart(2, '0')}`;
                 link.className = 'item';
-                link.textContent = `Lab ${String(i).padStart(2, '0')}`;
+                link.textContent = `Lab ${String(i)}`;
                 labs.appendChild(link);
             }
         });
@@ -18,7 +18,7 @@ for (let i = 0; i < 100; i++) {
                 const link = document.createElement('a');
                 link.href = `./hw${String(i).padStart(2, '0')}`;
                 link.className = 'item';
-                link.textContent = `Homework ${String(i).padStart(2, '0')}`;
+                link.textContent = `Homework ${String(i)}`;
                 homeworks.appendChild(link);
             }
         });
