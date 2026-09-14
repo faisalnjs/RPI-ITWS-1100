@@ -19,6 +19,7 @@ body {
     align-items: center;
     min-height: 100vh;
     gap: 2em;
+    padding: 2em;
 
     &::before {
         content: "";
