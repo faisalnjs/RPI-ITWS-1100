@@ -10,15 +10,15 @@ if (labs) for (let i = 0; i < 100; i++) fetch(`./lab${String(i).padStart(2, '0')
         }
     });
 
-const homeworks = document.querySelector('#homeworks .items');
-if (homeworks) for (let i = 0; i < 100; i++) fetch(`./hw${String(i).padStart(2, '0')}`)
+const homework = document.querySelector('#homework .items');
+if (homework) for (let i = 0; i < 100; i++) fetch(`./hw${String(i).padStart(2, '0')}`)
     .then((response) => {
         if (response.ok) {
             const link = document.createElement('a');
             link.href = `./hw${String(i).padStart(2, '0')}`;
             link.className = 'item';
             link.textContent = `Homework ${String(i)}`;
-            homeworks.appendChild(link);
+            homework.appendChild(link);
         }
     });
 
