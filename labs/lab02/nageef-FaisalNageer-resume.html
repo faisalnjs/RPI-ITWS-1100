@@ -12,6 +12,13 @@
     <style type="text/css">
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Stack+Sans+Notch:wght@200..700&display=swap");
 
+      @media screen and (max-width: 600px) {
+        .line.inline {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
       * {
         box-sizing: border-box;
         padding: 0;
@@ -59,7 +66,6 @@
         font-weight: 575;
         line-height: 1.25em;
         letter-spacing: -0.5px;
-        min-width: max-content;
       }
 
       p,
@@ -104,6 +110,7 @@
         align-items: center;
         gap: 7.5px;
         align-self: stretch;
+        text-align: center;
       }
 
       #profile img {
@@ -137,13 +144,17 @@
         display: flex;
         align-items: flex-start;
         align-self: stretch;
-        gap: 10px;
+        gap: 4px 10px;
       }
 
       .line:not(.inline) {
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 4px;
+      }
+
+      .line.inline h3 {
+        min-width: max-content;
       }
 
       .group {
@@ -172,8 +183,10 @@
         Consulting
       </h3>
       <ul id="contactInfo">
-        <li><a href="tel:+19173452972">📞 +1 (917) 345-2972</a></li>
-        <li><a href="mailto:contact@faisaln.com">📧 contact@faisaln.com</a></li>
+        <li><a href="tel:+19173452972">Phone: +1 (917) 345-2972</a></li>
+        <li>
+          <a href="mailto:contact@faisaln.com">Email: contact@faisaln.com</a>
+        </li>
       </ul>
     </div>
     <section>
@@ -198,7 +211,7 @@
             <h3>Rensselaer Polytechnic Institute</h3>
             <em>B.S. in IT & Web Science, Minor in Computer Science</em>
           </a>
-          <p>August 2025 — May 2029 | <em>Troy, NY</em></p>
+          <p>August 2025 - May 2029 | <em>Troy, NY</em></p>
         </div>
         <ul>
           <li>
@@ -219,7 +232,7 @@
             <h3>Data, Information Systems & Technology Intern</h3>
             <em>Valley Stream UFSD 30</em>
           </a>
-          <p>May 2026 — August 2026 | <em>Valley Stream, NY</em></p>
+          <p>May 2026 - August 2026 | <em>Valley Stream, NY</em></p>
         </div>
         <ul>
           <li>
@@ -252,7 +265,7 @@
             <h3>Shadow / Observer</h3>
             <em>FH Medical Care</em>
           </a>
-          <p>Dec. 2025 — Jan. 2026 | <em>Valley Stream, NY</em></p>
+          <p>Dec. 2025 - Jan. 2026 | <em>Valley Stream, NY</em></p>
         </div>
         <ul>
           <li>Shadowed multiple doctors.</li>
@@ -272,7 +285,7 @@
             <h3>Founder, Software Engineer, Full Stack Web Developer</h3>
             <em>Dango Web Solutions</em>
           </a>
-          <p>April 2015 — Present | <em>New York, USA</em></p>
+          <p>April 2015 - Present | <em>New York, USA</em></p>
         </div>
         <ul>
           <li>
@@ -303,7 +316,7 @@
             <h3>Breast Cancer Screening Tool</h3>
             <em>Adelphi University</em>
           </a>
-          <p>June 2024 — July 2024 | <em>Garden City, NY</em></p>
+          <p>June 2024 - July 2024 | <em>Garden City, NY</em></p>
         </div>
         <ul>
           <li>
