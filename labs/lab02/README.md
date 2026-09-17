@@ -1,0 +1,25 @@
+# Lab 02
+
+Deployed resume: https://nageefrpi.eastus.cloudapp.azure.com/iit/lab02
+
+I already had multiple resumes made, so I used the information and design from my most recent one. It is tailored to a specific job, and not generalized.
+
+Semantic HTML tags used:
+- html
+- head
+- meta
+- title
+- link
+- style
+- body
+- div
+- img
+- h1
+- h2
+- h3
+- ul
+- li
+- section
+- p
+- a
+- em
