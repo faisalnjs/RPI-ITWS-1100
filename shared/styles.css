@@ -108,6 +108,10 @@ footer {
         font-size: 0.75em;
         color: #888888;
     }
+
+    a {
+        color: #c7c7c7;
+    }
 }
 
 img {
