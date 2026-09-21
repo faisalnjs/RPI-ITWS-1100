@@ -161,6 +161,16 @@ img {
     &[data-grab-md] {
         align-items: flex-start;
         text-align: left;
+
+        a {
+            text-decoration: underline;
+
+            &.external::after {
+                content: " (external)";
+                font-size: 0.75em;
+                color: #888888;
+            }
+        }
     }
 }
 
@@ -223,5 +233,5 @@ code ol {
 }
 
 ul {
-    padding-inline-start: 1em;
+    padding-inline-start: 1.2em;
 }

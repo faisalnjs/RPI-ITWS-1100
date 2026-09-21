@@ -63,4 +63,11 @@ document.querySelectorAll('[data-grab-md]').forEach(async group => {
     group.querySelectorAll('*:empty').forEach(empty => {
         empty.remove();
     });
+    group.querySelectorAll('a').forEach(link => {
+        if (link.hostname !== window.location.hostname) {
+            link.classList.add('external');
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+        }
+    });
 });
