@@ -7,7 +7,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    line-height: 100%;
     font-family: "Google Sans Flex", sans-serif;
     color: white;
     text-decoration: none;
@@ -27,7 +26,7 @@ body {
     align-items: center;
     min-height: 100vh;
     gap: 2em;
-    padding: 2em;
+    padding: 8em 2em;
 
     &::before {
         content: "";
@@ -51,7 +50,7 @@ body {
 
 header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 1em;
     position: fixed;
@@ -60,9 +59,17 @@ header {
     padding: 1em 2em;
     background: #1111114b;
     backdrop-filter: blur(10px);
+    flex-wrap: wrap;
 
-    > img {
-        height: 1.5em;
+    > a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+
+        > img {
+            height: 1.5em;
+        }
     }
 
     nav {
@@ -70,7 +77,6 @@ header {
         justify-content: center;
         align-items: center;
         gap: 1em;
-        margin-left: auto;
     }
 
     a {
@@ -125,6 +131,8 @@ img {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75em;
+    text-align: center;
+    max-width: 50em;
 
     > img {
         margin-bottom: 0.5em;
@@ -144,6 +152,11 @@ img {
 
     &:has(.items:empty) {
         display: none;
+    }
+
+    &[data-grab-md] {
+        align-items: flex-start;
+        text-align: left;
     }
 }
 
@@ -203,4 +216,8 @@ code ol {
             left: -1em;
         }
     }
+}
+
+ul {
+    padding-inline-start: 1em;
 }
