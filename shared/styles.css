@@ -1,14 +1,22 @@
+@font-face {
+    font-family: "Google Sans Flex";
+    src: url("/iit/shared/GoogleSansFlex.ttf") format("truetype");
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     line-height: 100%;
+    font-family: "Google Sans Flex", sans-serif;
+    color: white;
+    text-decoration: none;
 }
 
 html {
     background: #111111;
     color: white;
-    font-family: sans-serif;
+    font-family: "Google Sans Flex", sans-serif;
 }
 
 body {
@@ -41,10 +49,58 @@ body {
     }
 }
 
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    padding: 1em 2em;
+    background: #1111114b;
+    backdrop-filter: blur(10px);
+
+    > img {
+        height: 1.5em;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+        margin-left: auto;
+    }
+
+    a {
+        transition: opacity 0.2s ease-in-out;
+
+        &:hover {
+            opacity: 0.75;
+            transition: opacity 0.2s ease-in-out;
+        }
+    }
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100vw;
+    padding: 1em 2em;
+    background: #1111114b;
+    backdrop-filter: blur(10px);
+    text-align: center;
+
+    p {
+        font-size: 0.75em;
+        color: #888888;
+    }
+}
+
 img {
     height: 2.5em;
     width: auto;
-    margin-bottom: 0.5em;
 }
 
 .groups {
@@ -63,6 +119,10 @@ img {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75em;
+
+    > img {
+        margin-bottom: 0.5em;
+    }
 
     h2 {
         transition: all 0.5s ease-in-out;
