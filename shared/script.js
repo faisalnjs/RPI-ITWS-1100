@@ -1,47 +1,66 @@
-const labs = document.querySelector('#labs .items');
-if (labs) for (let i = 0; i < 100; i++) fetch(`./lab${String(i).padStart(2, '0')}`)
-    .then((response) => {
-        if (response.ok) {
-            const link = document.createElement('a');
-            link.href = `./lab${String(i).padStart(2, '0')}`;
-            link.className = 'item';
-            link.textContent = `Lab ${String(i)}`;
-            labs.appendChild(link);
-        }
-    });
+const currentURL = window.location.href;
+const currentPath = window.location.pathname;
+for (const link of document.querySelectorAll('a.item')) {
+    if ((link.href === currentURL) || (link.pathname === currentPath)) {
+        link.classList.add('active');
+        break;
+    }
+};
 
-const homework = document.querySelector('#homework .items');
-if (homework) for (let i = 0; i < 100; i++) fetch(`./hw${String(i).padStart(2, '0')}`)
-    .then((response) => {
-        if (response.ok) {
-            const link = document.createElement('a');
-            link.href = `./hw${String(i).padStart(2, '0')}`;
-            link.className = 'item';
-            link.textContent = `Homework ${String(i)}`;
-            homework.appendChild(link);
-        }
-    });
+(async function() {
+    const labs = document.querySelector('#labs .items');
+    if (labs) for (let i = 0; i < 100; i++) await fetch(`./lab${String(i).padStart(2, '0')}`)
+        .then((response) => {
+            if (response.ok) {
+                const link = document.createElement('a');
+                link.href = `./lab${String(i).padStart(2, '0')}`;
+                link.className = 'item';
+                link.textContent = `Lab ${String(i)}`;
+                labs.appendChild(link);
+            }
+        });
 
-const projects = document.querySelector('#projects .items');
-if (projects) for (let i = 0; i < 100; i++) fetch(`./project${String(i).padStart(2, '0')}`)
-    .then((response) => {
-        if (response.ok) {
-            const link = document.createElement('a');
-            link.href = `./project${String(i).padStart(2, '0')}`;
-            link.className = 'item';
-            link.textContent = `Project ${String(i)}`;
-            projects.appendChild(link);
-        }
-    });
+    const homework = document.querySelector('#homework .items');
+    if (homework) for (let i = 0; i < 100; i++) await fetch(`./hw${String(i).padStart(2, '0')}`)
+        .then((response) => {
+            if (response.ok) {
+                const link = document.createElement('a');
+                link.href = `./hw${String(i).padStart(2, '0')}`;
+                link.className = 'item';
+                link.textContent = `Homework ${String(i)}`;
+                homework.appendChild(link);
+            }
+        });
 
-const classwork = document.querySelector('#classwork .items');
-if (classwork) for (let i = 0; i < 100; i++) fetch(`./classwork${String(i).padStart(2, '0')}`)
-    .then((response) => {
-        if (response.ok) {
-            const link = document.createElement('a');
-            link.href = `./classwork${String(i).padStart(2, '0')}`;
-            link.className = 'item';
-            link.textContent = `Classwork ${String(i)}`;
-            classwork.appendChild(link);
-        }
+    const projects = document.querySelector('#projects .items');
+    if (projects) for (let i = 0; i < 100; i++) await fetch(`./project${String(i).padStart(2, '0')}`)
+        .then((response) => {
+            if (response.ok) {
+                const link = document.createElement('a');
+                link.href = `./project${String(i).padStart(2, '0')}`;
+                link.className = 'item';
+                link.textContent = `Project ${String(i)}`;
+                projects.appendChild(link);
+            }
+        });
+
+    const classwork = document.querySelector('#classwork .items');
+    if (classwork) for (let i = 0; i < 100; i++) await fetch(`./classwork${String(i).padStart(2, '0')}`)
+        .then((response) => {
+            if (response.ok) {
+                const link = document.createElement('a');
+                link.href = `./classwork${String(i).padStart(2, '0')}`;
+                link.className = 'item';
+                link.textContent = `Classwork ${String(i)}`;
+                classwork.appendChild(link);
+            }
+        });
+})();
+
+document.querySelectorAll('[data-grab-md]').forEach(async group => {
+    const readmeContents = await fetch(`${window.location.href}/${group.dataset.grabMd}`).then(response => response.text());
+    group.innerHTML = marked.parse(readmeContents.replaceAll('\n', '\n\n').replaceAll('```', '<code>'));
+    group.querySelectorAll('*:empty').forEach(empty => {
+        empty.remove();
     });
+});

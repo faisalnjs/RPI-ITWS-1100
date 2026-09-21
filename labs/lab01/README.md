@@ -1,11 +1,11 @@
 # Lab 01
 
 ## .env
-VM_NAME=nageefRPI
-VM_USER=nageef
-VM_PASS=ITWS1100!
-VM_FQFN=nageefrpi.eastus.cloudapp.azure.com
+`VM_NAME=*********`
+`VM_USER=*******`
+`VM_PASS=*********`
+`VM_FQFN=***********************************`
 
 ## Users
-rplotka:rplotka
-zouw3:zouw3
+`rplotka:rplotka`
+`zouw3:zouw3`

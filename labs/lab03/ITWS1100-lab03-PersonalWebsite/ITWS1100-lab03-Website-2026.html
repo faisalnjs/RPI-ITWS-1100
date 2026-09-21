@@ -1,0 +1,107 @@
+<!--
+  ITWS1100 Lab 03 — Personal Website — Instructions (2026)
+  Self-contained: styles are inlined so this renders from the lab folder.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <title>Lab 03: Build Your Personal Website — ITWS1100</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <style>
+      body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; background: #f6f8fa; margin: 0; padding: 0; }
+      .lab-container { background: #fff; max-width: 850px; margin: 40px auto 24px auto; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 40px 32px 32px 32px; }
+      header { border-bottom: 2px solid #e0e0e0; margin-bottom: 24px; padding-bottom: 12px; display: flex; align-items: center; gap: 16px; }
+      header img { height: 48px; width: 48px; border-radius: 8px; background: #eee; }
+      h1 { font-size: 2em; color: #00539c; margin: 0; }
+      h2 { color: #333; margin-top: 32px; font-size: 1.3em; }
+      h3 { color: #00539c; margin-top: 24px; font-size: 1.1em; }
+      ul, ol { margin-bottom: 1.2em; }
+      li { margin-bottom: 0.7em; line-height: 1.6; }
+      code { background: #f0f0f0; padding: 0.1em 0.35em; border-radius: 4px; font-family: Consolas, Monaco, monospace; }
+      table { border-collapse: collapse; margin: 0.5em 0 1em; }
+      td, th { padding: 0.4em 0.9em; border: 1px solid #ccc; text-align: left; }
+      th { background: #eee; }
+      .highlight { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 10px 18px; margin: 18px 0; border-radius: 6px; font-size: 1.05em; }
+      .important { color: #d32f2f; font-weight: bold; }
+      @media (max-width: 600px) { .lab-container { padding: 16px 4vw; } header { flex-direction: column; align-items: flex-start; } header img { margin-bottom: 10px; } }
+   </style>
+</head>
+
+<body>
+   <div class="lab-container">
+      <header>
+         <img src="itws_logo_globe_bw.png" alt="ITWS Logo">
+         <div>
+            <h1>Lab 03: Build Your Personal Website</h1>
+            <div class="highlight">Course: ITWS 1100 &nbsp;&middot;&nbsp; Due: EoD on the next class day <em>(see the LMS assignment panel for specifics)</em></div>
+         </div>
+      </header>
+
+      <h2>DevOps &amp; Lab Setup</h2>
+      <ol>
+         <li><strong>Start on a new branch.</strong> In GitHub Desktop choose <em>Current&nbsp;Branch &rarr; New&nbsp;Branch</em>, name it <code>lab03</code>, and base it on <code>main</code>. All of your work for this lab happens on this branch.</li>
+         <li>Your website lives at the <strong>root of your <code>iit</code> folder</strong> &mdash; this is your personal server's web root. Keep individual lab work (like your resume) in its proper folder according to your site map.</li>
+         <li>Include a <code>README.md</code> and your Information Architecture (IA) / site map outline from class.</li>
+         <li>Open your repository in VS Code using GitHub Desktop.</li>
+         <li>As you work, GitHub Desktop shows your changes on the left. <strong>Commit and push to your <code>lab03</code> branch regularly.</strong></li>
+         <li>Test locally with the Live Preview extension (<code>ms-vscode.live-server</code>).</li>
+         <li>When ready, deploy to your Azure instance: start it, pull your changes, and test at <code>FQDN/iit/index.html</code>.</li>
+      </ol>
+
+      <h2>Lab Instructions</h2>
+      <ol>
+         <li>Create a personal Intro-to-ITWS website and deploy it to your personal web server. Your site lives in the <code>iit</code> folder, the root of your personal web pages. (Refer to the Lab 1 tutorials if you need to get started.)</li>
+         <li>Structure your site with a consistent <strong>header, navigation menu, content area, and footer</strong> across all pages. Keep all resources (CSS, images, etc.) in appropriate subfolders.</li>
+         <li>Required pages:
+            <ul>
+               <li><code>index.html</code> &mdash; your landing (home) page; build on your Lab 1 file to reflect your personal <em>brand</em>. <strong>Note: this is the Hello World page you made in Lab 1.</strong></li>
+               <li><code>labs.html</code> (or <code>projects.html</code>) &mdash; a page introducing your labs/projects, placed in a <em>subfolder</em> per your site map (do not put this file in your root).</li>
+               <li>A landing page for each lab &mdash; <strong>starting with your resume (Lab 02)</strong> &mdash; with a short intro and a link to the solution.</li>
+            </ul>
+         </li>
+         <li>Populate your labs/projects page with links to your work, starting with your resume. Add new landing pages as you complete more labs.</li>
+         <li>Only these belong in your <code>iit</code> root: <code>index.html</code>, <code>.htaccess</code>, <code>README.md</code>, phpMyAdmin, and your subfolders.</li>
+         <li><strong>Security must be enabled</strong> for your <code>iit</code> site &mdash; unsecured sites lose points.</li>
+         <li>An <a href="iit-html5-template.html" rel="noopener">HTML5 template</a> is provided to help you get started.</li>
+      </ol>
+
+      <h2>Guidelines</h2>
+      <ul>
+         <li>Keep your CSS in an <strong>external</strong> stylesheet &mdash; <strong>no inline styles</strong>, and no stray files in your web root.</li>
+         <li><strong>Do not use tables for layout, and do not use CSS frameworks.</strong> Use semantic HTML with CSS <strong>Flexbox or Grid</strong>.</li>
+         <li>Use proper indentation, valid markup, and a <code>&lt;title&gt;</code> on <em>every</em> page (see the HTML/CSS lecture notes).</li>
+         <li><strong>Write your own HTML and CSS by hand for this lab &mdash; no AI code generators (Copilot, ChatGPT, etc.).</strong> We start using AI deliberately later in the semester; first you need to be able to read and judge what it produces.</li>
+         <li>Reference the web freely: <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a>,
+            <a href="https://validator.w3.org/" target="_blank" rel="noopener">HTML Validator</a>,
+            <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">CSS Validator</a>.</li>
+      </ul>
+
+      <h2>Rubric</h2>
+      <p>Graded on the following (100 points; creativity is rewarded):</p>
+      <table>
+         <tr><th>Criterion</th><th>Points</th></tr>
+         <tr><td>Validity</td><td>10</td></tr>
+         <tr><td>Indentation &amp; Formatting</td><td>10</td></tr>
+         <tr><td>Completeness</td><td>50</td></tr>
+         <tr><td>Quality / Creativity</td><td>30</td></tr>
+      </table>
+
+      <h2>Submission</h2>
+      <ol>
+         <li>This lab is due by the date specified in the LMS assignment panel.</li>
+         <li>Update the <code>README.md</code> in your <code>iit</code> root with comments about your site. Lab 3-specific notes go in a <code>README.md</code> in your Lab 3 folder, with justifications for your chosen methods/styles and the working URL (<code>FQDN/iit</code>) to your site. <strong>Remove any passwords carried over from Lab 1.</strong></li>
+         <li>Commit and push your <code>lab03</code> branch, then deploy to your Azure instance and confirm your site loads at <code>FQDN/iit/index.html</code>.</li>
+         <li>Make sure to commit and <strong>merge your branch</strong> before the due date/time &mdash; the system pulls your repo automatically at that time.</li>
+         <li>Ensure you have a copy of your <code>iit</code> folder in three places: your local machine, your GitHub repository, and your Azure instance.</li>
+         <li><strong>Do not delete your <code>lab03</code> branch</strong> until you have received your grade.</li>
+      </ol>
+
+      <div class="highlight important">
+         <span>Tip:</span> Be creative! This website is your professional presence &mdash; make it stand out and reflect your interests and skills.
+      </div>
+   </div>
+</body>
+
+</html>
