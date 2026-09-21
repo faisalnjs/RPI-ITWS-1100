@@ -177,3 +177,30 @@ img {
         transition: all 0.5s ease-in-out;
     }
 }
+
+code,
+code * {
+    font-family: monospace;
+}
+
+code * {
+    margin: 0.5em 0;
+}
+
+code ul,
+code ol {
+    padding-left: 1em;
+    list-style-type: none;
+
+    > li {
+        text-indent: 0.5em;
+        position: relative;
+
+        &:before {
+            content: "-";
+            display: inline-block;
+            position: absolute;
+            left: -1em;
+        }
+    }
+}

@@ -56,3 +56,11 @@ for (const link of document.querySelectorAll('a.item')) {
             }
         });
 })();
+
+document.querySelectorAll('[data-grab-md]').forEach(async group => {
+    const readmeContents = await fetch(`${window.location.href}/${group.dataset.grabMd}`).then(response => response.text());
+    group.innerHTML = marked.parse(readmeContents.replaceAll('\n', '\n\n').replaceAll('```', '<code>'));
+    group.querySelectorAll('*:empty').forEach(empty => {
+        empty.remove();
+    });
+});
