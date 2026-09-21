@@ -68,7 +68,7 @@ header {
         gap: 1em;
 
         > img {
-            height: 1.5em;
+            height: 2em;
         }
     }
 
@@ -111,7 +111,7 @@ footer {
 }
 
 img {
-    height: 2.5em;
+    height: 3em;
     width: auto;
 }
 
