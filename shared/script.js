@@ -1,3 +1,12 @@
+const currentURL = window.location.href;
+const currentPath = window.location.pathname;
+for (const link of document.querySelectorAll('a.item')) {
+    if ((link.href === currentURL) || (link.pathname === currentPath)) {
+        link.classList.add('active');
+        break;
+    }
+};
+
 (async function() {
     const labs = document.querySelector('#labs .items');
     if (labs) for (let i = 0; i < 100; i++) await fetch(`./lab${String(i).padStart(2, '0')}`)
