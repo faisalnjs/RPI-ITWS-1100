@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<contact>
+  <id>00001</id>
+  <firstName>Faisal</firstName>
+  <lastName>Nageer</lastName>
+  <displayName>Faisal N</displayName>
+  <email type="school">rpi@faisaln.com</email>
+  <address>
+    <city>New York</city>
+    <state>NY</state>
+    <postalCode>12180</postalCode>
+    <country>USA</country>
+  </address>
+  <organization>
+    <company>Rensselaer Polytechnic Institute</company>
+    <jobTitle>Student</jobTitle>
+  </organization>
+  <notes>RPI-ITWS-1100</notes>
+</contact>

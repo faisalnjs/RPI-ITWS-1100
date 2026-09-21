@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://nageefrpi.eastus.cloudapp.azure.com/iit/feed.xml" rel="self" type="application/rss+xml" />
+    <title>Faisal Nageer's Labs - RPI-ITWS-1100</title>
+    <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/</link>
+    <description>Latest labs completed by Faisal Nageer in RPI-ITWS-1100</description>
+    <language>en-us</language>
+    <copyright>Copyright (c) 2026 Faisal Nageer. All rights reserved.</copyright>
+    <managingEditor>rpi@faisaln.com (Faisal Nageer)</managingEditor>
+    <webMaster>rpi@faisaln.com (Faisal Nageer)</webMaster>
+    <pubDate>Mon, 21 Sep 2026 04:40:00 EDT</pubDate>
+    <lastBuildDate>Mon, 21 Sep 2026 04:40:00 EDT</lastBuildDate>
+    <category>RPI-ITWS-1100</category>
+    <category>ITWS</category>
+    <category>Information Technology</category>
+    <category>Web Science</category>
+    <category>Information Technology and Web Science</category>
+    <category>Labs</category>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <ttl>60</ttl>
+    <image>
+      <url>https://nageefrpi.eastus.cloudapp.azure.com/iit/shared/itws.png</url>
+      <title>Faisal Nageer's Labs - RPI-ITWS-1100</title>
+      <description>Faisal Nageer's Labs - RPI-ITWS-1100</description>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/</link>
+      <width>100</width>
+      <height>100</height>
+    </image>
+    <item>
+      <title>Lab 00</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab00</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab00</guid>
+      <description>Template lab folder.</description>
+      <pubDate>Mon, 21 Sep 2026 13:50:00 EDT</pubDate>
+    </item>
+    <item>
+      <title>Lab 01</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab01</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab01</guid>
+      <description>VM, GitHub &amp; Azure Setup: Setting up Azure VM and GitHub.</description>
+      <pubDate>Mon, 14 Sep 2026 13:31:00 EDT</pubDate>
+    </item>
+    <item>
+      <title>Lab 02</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab02</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab02</guid>
+      <description>HTML Resume: Creating a resume with HTML and CSS.</description>
+      <pubDate>Thu, 17 Sep 2026 14:19:00 EDT</pubDate>
+    </item>
+    <item>
+      <title>Lab 03</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03</guid>
+      <description>Personal Website: Restructuring the website for consistent navigation and styling.</description>
+      <pubDate>Mon, 21 Sep 2026 13:50:00 EDT</pubDate>
+    </item>
+    <item>
+      <title>Lab 04</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab04</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab04</guid>
+      <description>Programming with AI: Creating an RSS feed for lab assignments.</description>
+      <pubDate>Mon, 21 Sep 2026 18:15:00 EDT</pubDate>
+    </item>
+  </channel>
+</rss>
