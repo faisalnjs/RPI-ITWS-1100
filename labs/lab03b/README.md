@@ -41,7 +41,7 @@ Using AI to make HTML and CSS modifications.
 
    The `aria-label` attribute provides an accessible name for elements that may not have visible text, helping users with assistive technologies understand the purpose of the navigation links.
 
-7. Add theme toggle for light mode
+7. Add theme toggle for Light Mode
 
    Added a theme toggle button to switch between light and dark modes.
 
@@ -56,3 +56,7 @@ Using AI to make HTML and CSS modifications.
 9. Update styles to add CSS variables, improve accessibility, support light/dark mode switch, improve responsiveness
 
    Updated the CSS styles to include CSS variables for easier theming, improved accessibility features, support for light/dark mode switching, and enhanced responsiveness for different screen sizes.
+
+10. Convert labs buttons to cards using lab title and description
+
+   Converted the lab buttons on the labs page to card elements that display the lab title and description.
