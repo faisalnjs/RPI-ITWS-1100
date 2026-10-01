@@ -9,16 +9,30 @@ for (const link of document.querySelectorAll('a.item')) {
 
 (async function() {
     const labs = document.querySelector('#labs .items');
-    if (labs) for (let i = 0; i < 100; i++) await fetch(`./lab${String(i).padStart(2, '0')}`)
-        .then((response) => {
-            if (response.ok) {
-                const link = document.createElement('a');
-                link.href = `./lab${String(i).padStart(2, '0')}`;
-                link.className = 'item';
-                link.textContent = `Lab ${String(i)}`;
-                labs.appendChild(link);
-            }
-        });
+    if (labs) for (const labPath of ['lab01', 'lab02', 'lab03', 'lab03b', 'lab04', 'lab05', 'lab06', 'lab07', 'lab08', 'lab09', 'lab10']) {
+        const response = await fetch(`./${labPath}`);
+        if (!response.ok) continue;
+        const readmeResponse = await fetch(`./${labPath}/README.md`);
+        const readmeContent = readmeResponse.ok ? await readmeResponse.text() : '';
+        const readmeLines = readmeContent.split(/\r?\n/).map(line => line.trim());
+        const hasReadmeTitleAndDescription = Boolean(readmeLines[2] && readmeLines[2].trim() && readmeLines[3] && readmeLines[3].trim());
+        const title = hasReadmeTitleAndDescription ? readmeLines[2].trim() : labPath.replace(/^lab/, 'Lab ').replace(/^Lab 0+(?=\d)/, 'Lab ');
+        const description = hasReadmeTitleAndDescription ? readmeLines[3].trim() : 'Lab materials and project work.';
+        const link = document.createElement('a');
+        link.href = `./${labPath}`;
+        link.classList = 'item card';
+        const number = document.createElement('span');
+        number.classList = 'lab-number';
+        number.textContent = `Lab ${labPath.replace(/^lab/, '').replace(/^0+/, '')}`;
+        const heading = document.createElement('h3');
+        heading.classList = 'lab-title';
+        heading.textContent = title;
+        const summary = document.createElement('p');
+        summary.classList = 'lab-description';
+        summary.textContent = description;
+        link.append(number, heading, summary);
+        labs.appendChild(link);
+    }
 
     const homework = document.querySelector('#homework .items');
     if (homework) for (let i = 0; i < 100; i++) await fetch(`./hw${String(i).padStart(2, '0')}`)
@@ -26,7 +40,7 @@ for (const link of document.querySelectorAll('a.item')) {
             if (response.ok) {
                 const link = document.createElement('a');
                 link.href = `./hw${String(i).padStart(2, '0')}`;
-                link.className = 'item';
+                link.classList = 'item';
                 link.textContent = `Homework ${String(i)}`;
                 homework.appendChild(link);
             }
@@ -38,7 +52,7 @@ for (const link of document.querySelectorAll('a.item')) {
             if (response.ok) {
                 const link = document.createElement('a');
                 link.href = `./project${String(i).padStart(2, '0')}`;
-                link.className = 'item';
+                link.classList = 'item';
                 link.textContent = `Project ${String(i)}`;
                 projects.appendChild(link);
             }
@@ -50,7 +64,7 @@ for (const link of document.querySelectorAll('a.item')) {
             if (response.ok) {
                 const link = document.createElement('a');
                 link.href = `./classwork${String(i).padStart(2, '0')}`;
-                link.className = 'item';
+                link.classList = 'item';
                 link.textContent = `Classwork ${String(i)}`;
                 classwork.appendChild(link);
             }
