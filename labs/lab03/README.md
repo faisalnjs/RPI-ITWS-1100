@@ -4,7 +4,7 @@ A `<header>` and `<footer>` were added to every page in the website, and all pag
 
 ## Information Architecture (IA)
 
-```
+```txt
 .gitignore
 index.html
 README.md

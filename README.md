@@ -2,7 +2,7 @@
 
 ## Structure
 
-```
+```txt
 .gitignore
 index.html
 README.md
