@@ -28,39 +28,46 @@
       <height>100</height>
     </image>
     <item>
-      <title>Lab 00</title>
+      <title>Lab 00 - Template Lab Folder</title>
       <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab00</link>
       <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab00</guid>
-      <description>Template lab folder.</description>
+      <description>Template Lab folder structure and setup for future labs.</description>
       <pubDate>Mon, 21 Sep 2026 13:50:00 EDT</pubDate>
     </item>
     <item>
-      <title>Lab 01</title>
+      <title>Lab 01 - VM, GitHub &amp; Azure Setup</title>
       <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab01</link>
       <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab01</guid>
-      <description>VM, GitHub &amp; Azure Setup: Setting up Azure VM and GitHub.</description>
+      <description>Setting up Azure VM and GitHub.</description>
       <pubDate>Mon, 14 Sep 2026 13:31:00 EDT</pubDate>
     </item>
     <item>
-      <title>Lab 02</title>
+      <title>Lab 02 - HTML Resume</title>
       <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab02</link>
       <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab02</guid>
-      <description>HTML Resume: Creating a resume with HTML and CSS.</description>
-      <pubDate>Thu, 17 Sep 2026 14:19:00 EDT</pubDate>
+      <description>Creating a resume with HTML and CSS.</description>
+      <pubDate>Thu, 17 Sep 2026 14:20:00 EDT</pubDate>
     </item>
     <item>
-      <title>Lab 03</title>
+      <title>Lab 03 - Personal Website</title>
       <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03</link>
       <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03</guid>
-      <description>Personal Website: Restructuring the website for consistent navigation and styling.</description>
+      <description>Restructuring the website for consistent navigation and styling.</description>
       <pubDate>Mon, 21 Sep 2026 13:50:00 EDT</pubDate>
     </item>
     <item>
-      <title>Lab 04</title>
+      <title>Lab 04 - XML Microformats</title>
       <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab04</link>
       <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab04</guid>
-      <description>Programming with AI: Creating an RSS feed for lab assignments.</description>
-      <pubDate>Mon, 21 Sep 2026 18:15:00 EDT</pubDate>
+      <description>Creating an RSS feed for lab assignments.</description>
+      <pubDate>Mon, 21 Sep 2026 18:16:00 EDT</pubDate>
+    </item>
+    <item>
+      <title>Lab 03b - Lab 3 Primer: Vibe coding</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03b</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab03b</guid>
+      <description>Using AI to make HTML and CSS modifications.</description>
+      <pubDate>Thu, 1 Oct 2026 15:40:00 EDT</pubDate>
     </item>
   </channel>
 </rss>

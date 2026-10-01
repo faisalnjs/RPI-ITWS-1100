@@ -1,5 +1,8 @@
 # Lab 01
 
+VM, GitHub & Azure Setup
+Setting up Azure VM and GitHub.
+
 ## .env
 `VM_NAME=*********`
 `VM_USER=*******`
