@@ -9,13 +9,14 @@ for (const link of document.querySelectorAll('a.item')) {
 
 (async function() {
     const labs = document.querySelector('#labs .items');
-    if (labs) for (let i = 0; i < 100; i++) await fetch(`./lab${String(i).padStart(2, '0')}`)
+    if (labs) for (const labPath of ['lab01', 'lab02', 'lab03', 'lab03b', 'lab04', 'lab05', 'lab06', 'lab07', 'lab08', 'lab09', 'lab10']) await fetch(`./${labPath}`)
         .then((response) => {
             if (response.ok) {
                 const link = document.createElement('a');
-                link.href = `./lab${String(i).padStart(2, '0')}`;
+                link.href = `./${labPath}`;
                 link.className = 'item';
-                link.textContent = `Lab ${String(i)}`;
+                link.textContent = labPath.replace('lab', 'Lab ');
+                if (link.textContent[4] === '0') link.textContent = link.textContent.slice(0, 4) + link.textContent.slice(5);
                 labs.appendChild(link);
             }
         });
