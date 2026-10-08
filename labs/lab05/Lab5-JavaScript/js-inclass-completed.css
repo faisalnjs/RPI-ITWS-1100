@@ -1,0 +1,38 @@
+/*
+  In-class CSS File — ITWS 1100 JavaScript
+  (Did you notice CSS comments look like multi-line JavaScript comments?)
+  These styles match the ones in the live demo so your page looks the same.
+*/
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 1.2em;
+  color: #12354B;
+}
+h1 {
+  font-size: 1.4em;
+}
+#output {
+  background: #eef6fb;
+  border: 1px solid #cfe0ea;
+  padding: .6em;
+  border-radius: 6px;
+  margin: .6em 0;
+}
+footer {
+  margin-top: .8em;
+  color: #667;
+}
+button {
+  font: inherit;
+  padding: .3em .7em;
+  margin: .2em .3em .2em 0;
+  cursor: pointer;
+}
+input {
+  font: inherit;
+  padding: .2em;
+}
+label {
+  display: inline-block;
+}
