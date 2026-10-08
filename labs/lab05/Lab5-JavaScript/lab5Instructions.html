@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <title>Lab 5: JavaScript, Intro ITWS</title>
+   <meta charset="UTF-8" />
+   <style type="text/css">
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #content {
+         margin: 0 auto;
+         padding: 3em 2em;
+         max-width: 800px;
+      }
+
+      h1 {
+         font-size: 1.5em;
+         margin: 0;
+      }
+
+      h2 {
+         font-size: 1.1em;
+         margin-top: 0;
+      }
+
+      h3 {
+         font-size: 1em;
+         margin-top: 0;
+      }
+
+      ol li {
+         margin-bottom: 1em;
+      }
+
+      ul li {
+         margin-bottom: 1em;
+      }
+
+      ul li li {
+         margin-bottom: 0;
+      }
+
+      .pre {
+         white-space: pre;
+         font-family: Courier New, Courier, mono;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="content">
+      <h1>Lab 5: JavaScript</h1>
+      <h2>Intro ITWS</h2>
+
+      <h3>Work on an HTML form to provide user feedback and validation</h3>
+
+      <ul>
+         <li>
+            <strong>Need a refresher?</strong> Open the completed in-class examples below, and your notes from
+            Monday's lecture &mdash; every button and the form there are worked out and runnable.
+         </li>
+         <li>
+            Starting templates:
+            <ul>
+               <li>
+                  For Lab 5:
+                  <ul>
+                     <li><a target="_blank" href="lab5.js">lab5.js</a></li>
+                     <li><a target="_blank" href="lab5.css">lab5.css</a></li>
+                     <li><a target="_blank" href="lab5.html">lab5.html</a></li>
+                  </ul>
+               </li>
+               <li>In-class examples &mdash; the completed, working version from class. Open the HTML and click
+                  every button:
+                  <ul>
+                     <li><a target="_blank" href="js-inclass-completed.html">js-inclass-completed.html</a></li>
+                     <li><a target="_blank" href="js-inclass-completed.js">js-inclass-completed.js</a></li>
+                     <li><a target="_blank" href="js-inclass-completed.css">js-inclass-completed.css</a></li>
+                  </ul>
+               </li>
+               <!-- <li>
+              Everything zipped up for your convenience:
+              <ul>
+                <li><a href="Lab5-JavaScript.zip">Lab5-JavaScript.zip</a></li>
+              </ul>
+            </li> -->
+            </ul>
+         </li>
+         <li>
+            JavaScript Resources:
+            <ul>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">MDN JavaScript reference</a>
+                  &mdash; the authoritative source (use this, not W3Schools).
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://javascript.info/">javascript.info</a>
+                  &mdash; a clear, modern tutorial
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.freecodecamp.org/">freeCodeCamp</a>
+                  &mdash; hands-on practice
+               </li>
+            </ul>
+         </li>
+         <li>
+            Do the following:
+            <ul>
+               <li>Create a new branch on your personal website repo for lab 5</li>
+               <li>You will now have a working (development) branch of your iit repository on your local machine for
+                  working on lab 5</li>
+               <li>
+                  Create a place to hold your lab 5 files
+               </li>
+               <li>
+                  Copy the files from the starting templates into your working (lab 5) branch of your iit repository on
+                  your local machine</li>
+               <li>
+                  You will need to add lab 5 to your projects page.
+               </li>
+               <hr />
+               <li>
+                  <strong>Task 1 &mdash; your name.</strong> Add your name to the HTML page just under the &lt;h1&gt;.
+               </li>
+               <li>
+                  <strong>Validate the form so that no field may be left blank.</strong> You are going to write the
+                  same validation <strong>two ways</strong>. Note the difference, and follow these guidelines for
+                  each:
+                  <ul>
+                     <li>Note: Your <code>validate()</code> function takes the <strong>form</strong> as its argument
+                        (the
+                        HTML already calls <code>validate(this)</code>). Remember from lecture that the form is an
+                        object &mdash; each field on it is a property, so you read a field with
+                        <code>form.firstName.value</code> (dot notation). You will find the other field names in the
+                        form itself.
+                     </li>
+                     <li><strong>Read the <a target="_blank"
+                              href="10%20Usability%20Crimes%20You%20Really%20Shouldn't%20Commit.pdf">10 Usability
+                              Crimes</a>
+                           document.</strong> Its advice shapes how you present your errors, below.</li>
+                     <li>As you validate your fields you are to <strong>construct an HTML string</strong> that informs
+                        the user of the errors. Make sure they are listed <strong>in the order they occur</strong> in
+                        sequence down the form, and make sure you are following the advice from the crimes document
+                        above. Make sure &mdash; in this one case, for this lab &mdash; that you add into your HTML
+                        message string a class of either <code>errormsg</code> or <code>successmsg</code> on its main
+                        tag. Then drop that string into the <code>#formResult</code> block at the bottom of the page
+                        with <code>innerHTML</code>. (Treat the comments box as blank if it still says "Please enter
+                        your comments".)</li>
+                     <li>I&apos;ve given you <code>.errormsg</code> in <code>lab5.css</code>.
+                        You need to add the matching <code>.successmsg</code> rule that turns the success message text
+                        green.
+                     </li>
+                     <li>Make sure to place the cursor at the <strong>first</strong> errored field &mdash;
+                        not the last.</li>
+                     <li>As you move to the next version, either <strong>comment out</strong> your previous
+                        <code>validate()</code> routine, or rename each one, and modify your html each time. Keep all of
+                        them in <code>lab5.js</code> so the progression is visible.
+                     </li>
+                  </ul><br />
+               </li>
+               <li>
+                  <strong>Task 2 &mdash; with <code>if</code> statements.</strong> Write <code>validate(form)</code>
+                  as a series of <code>if</code> statements, one per field, in order, so the errors come out in the
+                  right order and the focus lands on the first blank field. <code>validate()</code> must
+                  <strong>return <code>true</code></strong> when every field is filled in and
+                  <strong><code>false</code></strong> otherwise &mdash; the form uses that value to decide whether to
+                  submit. Based on that return value, build your HTML message (the error list, or a success message,
+                  with the right class) and insert it into <code>#formResult</code> with the method we discussed in
+                  class.
+                  I&apos;ve provided the first field&apos;s check (<code>firstName</code>) in <code>lab5.js</code> as a
+                  model &mdash; do the other five.
+               </li>
+               <li>
+                  <strong>Task 3 &mdash; now do it with a <code>for</code> loop.</strong> Comment out your
+                  Task 2 <code>validate()</code>, then write it again using a <code>for</code> loop. This is where a
+                  list of the field ids in an array might help: create one and loop over it to interrogate every field
+                  in order, focus the first blank field, same return value.
+               </li>
+               <li>
+                  <strong>Task 4 &mdash; the comments box.</strong> Add an <code>onfocus</code> attribute to the
+                  textarea that calls a function (that you will write) to clear the placeholder text when the cursor
+                  enters the field; then make the placeholder come back if the user leaves the field empty.
+                  <ul>
+                     <li>On <code>focus</code>: remove only the text "Please enter your comments" &mdash; never delete
+                        anything the user has typed</li>
+                     <li>When the user <em>leaves</em> the field: if it is empty, put "Please enter your comments"
+                        back (that check is an <code>if</code> statement). You will need a second event for "lost
+                        focus" &mdash; <strong>look up which event that is</strong> and use its matching attribute</li>
+                     <li>Note: modern HTML has a built-in <code>placeholder</code> attribute that does exactly this.
+                        We're doing it by hand to practice <em>events</em> and a conditional.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 5 &mdash; nickname line.</strong> Create a button below the Contact Information box that
+                  <strong>writes a line onto the page</strong>
+                  &mdash; add an element such as <code>&lt;p id="nickOut"&gt;&lt;/p&gt;</code> and write to
+                  <code>document.getElementById("nickOut").textContent</code> &mdash; displaying the first name, last
+                  name and nickname built with <em>concatenation</em> (<code>+</code>):
+                  "<em>firstName lastName</em> is <em>nickname</em>" (e.g. "Samuel Clemens is Mark Twain").
+                  Output inline, the way we did in class &mdash; <em>not</em> an <code>alert()</code>.
+               </li>
+               <li>
+                  <strong>Task 6 &mdash; fix the usability crimes.</strong> HTML &amp; CSS: <strong>Correct</strong> <a target="_blank"
+                     href="10%20Usability%20Crimes%20You%20Really%20Shouldn't%20Commit.pdf">crimes 1 and 4</a>
+                  that have been (intentionally) committed in lab5.html form.
+                  <ul>
+                     <li>Simply correct crime #1 (HTML)</li>
+                     <li>For crime #4, set the background color of focused fields to something visible (CSS)</li>
+                     <li>On first load of the page, focus the first form element.</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            Guidelines:
+            <ul>
+               <li>The HTML and CSS must validate.</li>
+               <li>Link to this lab from the projects page of your iit website.</li>
+               <li>Don&apos;t forget to include a README file.</li>
+               <li>
+                  When complete, commit your changes to your working (lab 5) branch of your iit repository on your local
+                  machine
+               </li>
+               <li>
+                  Push your changes to your iit repository on github.com
+               </li>
+               <li>
+                  Create a pull request to merge your working (lab 5) branch into your main branch
+               </li>
+               <li>
+                  Complete the merge on github.com to merge your changes back into main.
+               </li>
+               <li>
+                  Deploy your changes to your personal website.
+               </li>
+
+               <li><strong>Rubric:</strong> You will be graded on
+                  <ul>
+                     <li>Validity (10 pts),</li>
+                     <li>Code Formatting (15 pts),</li>
+                     <li>Completeness (35 pts)</li>
+                     <li>Environments/Workflow (40 pts)
+                        <ul>
+                           <li>Development (checkout/branch)</li>
+                           <li>Staging (push back to github)</li>
+                           <li>Production (PR to main)</li>
+                           <li>Deployment</li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+
+
+
+
+               <li>
+                  JavaScript should be indented as shown:
+                  <ul>
+                     <li>2 or 3 spaces (consistent and not tabs) for indents.</li>
+                     <li>Always use curly braces on control statements (if, else, etc) as discussed in class.</li>
+                     <li>Declare variables with <code>let</code> or <code>const</code> &mdash; never <code>var</code>
+                        (as in Monday's lecture).</li>
+                     <li>Use only one blank line between lines when you choose to use them.</li>
+                     <li>Layout should look like
+                        <!-- prettier-ignore -->
+                        <span class="pre">
+                           if (expr) {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           } else {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           }
+                        </span>
+                     </li>
+                  </ul>
+               </li>
+               <li>
+                  Your website must be secure as required by Lab 1: if it is not
+                  yet secure by the time Lab 5 is graded, you will be deducted 20 points.
+               </li>
+               <li><strong>This lab is due by midnight on date shown in LMS</strong></li>
+            </ul>
+         </li>
+      </ul>
+
+
+   </div>
+</body>
+
+</html>
