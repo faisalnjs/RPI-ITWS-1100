@@ -69,5 +69,12 @@
       <description>Using AI to make HTML and CSS modifications.</description>
       <pubDate>Thu, 1 Oct 2026 16:48:00 EDT</pubDate>
     </item>
+    <item>
+      <title>Lab 05 - JavaScript Form Validation</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab05</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab05</guid>
+      <description>Using JavaScript to validate a HTML form.</description>
+      <pubDate>Thu, 8 Oct 2026 12:57:00 EDT</pubDate>
+    </item>
   </channel>
 </rss>
