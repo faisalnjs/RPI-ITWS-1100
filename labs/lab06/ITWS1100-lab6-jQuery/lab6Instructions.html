@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <title>Lab 6: jQuery, Intro ITWS</title>
+   <meta charset="UTF-8" />
+   <style type="text/css">
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #content {
+         margin: 0 auto;
+         padding: 3em 2em;
+         max-width: 800px;
+      }
+
+      h1 {
+         font-size: 1.5em;
+         margin: 0;
+      }
+
+      h2 {
+         font-size: 1.1em;
+         margin-top: 0;
+      }
+
+      h3 {
+         font-size: 1em;
+         margin-top: 0;
+      }
+
+      ol li {
+         margin-bottom: 1em;
+      }
+
+      ul li {
+         margin-bottom: 1em;
+      }
+
+      ul li li {
+         margin-bottom: 0;
+      }
+
+      .pre {
+         white-space: pre;
+         font-family: Courier New, Courier, mono;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="content">
+      <h1>Lab 6: jQuery</h1>
+      <h2>Intro ITWS</h2>
+
+      <h3>Wire up a page with jQuery &mdash; select, change, respond; finish with your own JSON</h3>
+
+      <ul>
+         <li>
+            <strong>Need a refresher?</strong> Open the completed in-class example below (Jill's Book Club), and your
+            notes from Monday's lecture &mdash; every button there is worked out and runnable.
+         </li>
+         <li>
+            Starting templates:
+            <ul>
+               <li>
+                  For Lab 6:
+                  <ul>
+                     <li><a target="_blank" href="lab6.js">lab6.js</a></li>
+                     <li><a target="_blank" href="lab6.css">lab6.css</a></li>
+                     <li><a target="_blank" href="lab6.html">lab6.html</a></li>
+                     <li><a target="_blank" href="mylist-sample.json">mylist-sample.json</a> (the shape for Task 6)</li>
+                     <li><a target="_blank" href="jquery-4.0.0.min.js">jquery-4.0.0.min.js</a> &mdash; keep it next to
+                        your lab files; the HTML already links it</li>
+                  </ul>
+               </li>
+               <li>In-class example &mdash; the completed, working version from class. Open the HTML (with Live Server)
+                  and click every button:
+                  <ul>
+                     <li><a target="_blank" href="jq-inclass-completed/jq-inclass.html">jq-inclass.html</a></li>
+                     <li><a target="_blank" href="jq-inclass-completed/jq-inclass.js">jq-inclass.js</a></li>
+                     <li><a target="_blank" href="jq-inclass-completed/jq-inclass.css">jq-inclass.css</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            jQuery &amp; JSON Resources:
+            <ul>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://api.jquery.com/">api.jquery.com</a>
+                  &mdash; every method, with examples; this is where you look things up during the lab
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://learn.jquery.com/">learn.jquery.com</a>
+                  &mdash; the official learning site
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON">MDN on
+                     JSON</a> &mdash; the reference
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://jsonlint.com/">jsonlint.com</a>
+                  &mdash; when your mylist.json won't load, paste it here; it tells you where it broke
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://youmightnotneedjquery.com/">youmightnotneedjquery.com</a> &mdash; every jQuery call
+                  next to its plain-DOM twin: the whole lecture, as a website
+               </li>
+            </ul>
+         </li>
+         <li>
+            Do the following:
+            <ul>
+               <li>Create a new branch on your personal website repo for lab 6</li>
+               <li>You will now have a working (development) branch of your iit repository on your local machine for
+                  working on lab 6</li>
+               <li>
+                  Create a place to hold your lab 6 files
+               </li>
+               <li>
+                  Copy the files from the starting templates into your working (lab 6) branch of your iit repository on
+                  your local machine</li>
+               <li>
+                  You will need to add lab 6 to your projects page.
+               </li>
+               <hr />
+               <li>
+                  <strong>Before you start, note what's already done for you:</strong>
+                  <ul>
+                     <li>All of your code goes inside the <code>$(function () { ... });</code> ready wrapper in
+                        <code>lab6.js</code>
+                     </li>
+                     <li>The <strong>Lab 6 Button</strong> is already wired
+                     </li>
+                     <li><strong>No <code>alert()</code> anywhere in this lab</strong>, and no
+                        <code>onclick=</code> attributes in the HTML &mdash; output goes on the page or to the console,
+                        and all jQuery in <code>lab6.js</code>
+                     </li>
+                  </ul>
+               </li>
+               <li>
+                  The instructions for each step of the lab are contained in the lab6.js file. Follow them there.
+                  <ul>
+                  <li>NOTE: in your <code>mylist.json</code> &mdash; double quotes everywhere, no comma after the last
+                     entry, no comments.
+                     If it won't load, <a target="_blank" href="https://jsonlint.com/">jsonlint.com</a> will tell
+                     you where it broke.</li>
+                  <li>NOTE: JavaScript that opens files must run over http &mdash; use Live Server locally. A
+                     double-clicked <code>file://</code> page can't fetch (we'll see exactly why next week).</li>
+               </ul>
+         </li>
+      </ul>
+      </li>
+      <li>
+         Guidelines:
+         <ul>
+            <li>The HTML and CSS must validate.</li>
+            <li>Link to this lab from the projects page of your iit website.</li>
+            <li>Don&apos;t forget to include a README file &mdash; with your Task 4 and Task 5 explanations, plus
+               links to your homepage, your lab page, and your github repo.</li>
+            <li>
+               When complete, commit your changes to your working (lab 6) branch of your iit repository on your local
+               machine
+            </li>
+            <li>
+               Push your changes to your iit repository on github.com
+            </li>
+            <li>
+               Create a pull request to merge your working (lab 6) branch into your main branch
+            </li>
+            <li>
+               Complete the merge on github.com to merge your changes back into main.
+            </li>
+            <li>
+               Deploy your changes to your personal website.
+            </li>
+
+            <li><strong>Rubric:</strong> You will be graded on
+               <ul>
+                  <li>Validity (10 pts),</li>
+                  <li>Code Formatting (15 pts),</li>
+                  <li>Completeness (35 pts)</li>
+                  <li>Environments/Workflow (40 pts)
+                     <ul>
+                        <li>Development (checkout/branch)</li>
+                        <li>Staging (push back to github)</li>
+                        <li>Production (PR to main)</li>
+                        <li>Deployment</li>
+                     </ul>
+                  </li>
+               </ul>
+            </li>
+
+            <li>
+               JavaScript should be indented as shown:
+               <ul>
+                  <li>2 or 3 spaces (consistent and not tabs) for indents.</li>
+                  <li>Always use curly braces on control statements (if, else, etc) as discussed in class.</li>
+                  <li>Declare variables with <code>let</code> or <code>const</code> &mdash; never <code>var</code>.
+                  </li>
+                  <li>Use only one blank line between lines when you choose to use them.</li>
+                  <li>Layout should look like
+                     <!-- prettier-ignore -->
+                     <span class="pre">
+                        if (expr) {
+                        &nbsp;&nbsp;&nbsp;statement;
+                        } else {
+                        &nbsp;&nbsp;&nbsp;statement;
+                        }
+                     </span>
+                  </li>
+               </ul>
+            </li>
+            <li>
+               Your website must be secure as required by Lab 1: if it is not
+               yet secure by the time Lab 6 is graded, you will be deducted 20 points.
+            </li>
+            <li><strong>This lab is due by midnight on date shown in LMS</strong></li>
+         </ul>
+      </li>
+      </ul>
+
+
+   </div>
+</body>
+
+</html>

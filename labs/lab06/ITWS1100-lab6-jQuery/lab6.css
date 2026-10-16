@@ -1,0 +1,43 @@
+/* Lab 6 CSS File
+   (CSS comments are the same as multi-line JavaScript comments) */
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+}
+
+#bodyBlock {
+   width: 700px;
+   margin: auto;
+}
+
+#labOutput {
+   margin: 1em 0;
+   padding: 0.6em;
+   background-color: #eef6fb;
+   border: 1px solid #cfe0ea;
+   border-radius: 6px;
+}
+
+#labList li {
+   cursor: pointer;
+   padding: 0.15em 0.3em;
+}
+
+/* toggled by your jQuery — the STYLE lives here, the BEHAVIOR lives in lab6.js */
+.read {
+   color: #9aa7af;
+   text-decoration: line-through;
+}
+
+#textBlock {
+   padding: 1em 1em 0 1em;
+   border: 1px solid black;
+}
+
+#textBlock p {
+   margin: 0 0 1em 0;
+}
+
+h1:hover {
+   cursor: pointer;
+}
