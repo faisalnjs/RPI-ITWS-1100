@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <title>Jill's Book Club</title>
+   <link rel="stylesheet" href="ajax-inclass.css">
+</head>
+
+<body>
+   <div id="bodyBlock">
+      <!-- Jill's page, continued from jQuery week — slimmed, because the data
+           moved out of the HTML. Note what's MISSING: no books in the markup.
+           The list is empty until the page fetches it. -->
+      <h1>Jill's Book Club</h1>
+      <div id="output">Nothing fetched yet.</div>
+      <p>
+         <!-- request #6: the club list lives in one file -->
+         <button id="loadBooks">Load the club list</button>
+         <!-- request #7: club news is a real RSS feed now -->
+         <button id="loadFeed">Club news</button>
+         <!-- request #8: the feed said "porch, if the weather holds" -->
+         <button id="getWeather">Porch or living room?</button>
+      </p>
+      <ul id="list"></ul>
+   </div>
+
+   <!-- native JS this week — no library. The script sits at the end of the
+        body, so the page is already built when it runs. -->
+   <script src="ajax-inclass.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+/* ajax-inclass.css — In-Class AJAX
+   The page's styling is done for you — today is about the data. */
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   margin: 1.2em;
+   color: #12354B;
+}
+
+h1 {
+   font-size: 1.4em;
+}
+
+#output {
+   background: #eef6fb;
+   border: 1px solid #cfe0ea;
+   padding: .6em;
+   border-radius: 6px;
+   margin: .6em 0;
+}
+
+button {
+   font: inherit;
+   padding: .3em .7em;
+   margin: .2em .3em .2em 0;
+   cursor: pointer;
+}
+
+#list {
+   margin: .3em 0 .8em;
+   padding-left: 1.4em;
+}
+
+#list li {
+   padding: .15em .3em;
+}

@@ -1,0 +1,24 @@
+{
+   "projects": [
+      {
+         "a": "Lab 2",
+         "d": "HTML & CSS resume",
+         "x": "lab2/resume.html"
+      },
+      {
+         "n": "Lab 3",
+         "d": "Personal website",
+         "x": "index.html"
+      },
+      {
+         "n": "Lab 5",
+         "d": "JavaScript form validation",
+         "x": "lab5/lab5.html"
+      },
+      {
+         "n": "Lab 6",
+         "d": "jQuery",
+         "x": "lab6/lab6.html"
+      }
+   ]
+}
