@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <title>AJAX, four ways</title>
+   <!-- Both scripts load with defer: they download in parallel while the page
+        parses, then execute in order after the DOM is complete. This replaces
+        the DOMContentLoaded wrapper (and jQuery's $(document).ready()).
+        jQuery must stay first — defer preserves tag order. Local copy so the
+        page never depends on the wifi; the CDN works too:
+        https://code.jquery.com/jquery-4.0.0.min.js -->
+   <script src="./jquery-4.0.0.min.js" defer></script>
+   <script src="./ajax-reader.js" defer></script>
+   <link rel="stylesheet" href="./ajax-reader.css" type="text/css" />
+   <style>
+      /* Timer: always visible, top right. */
+      #timer {
+         position: fixed;
+         top: 0.8em;
+         right: 1em;
+         text-align: right;
+         background: #f4f4f4;
+         border: 1px solid #ccc;
+         border-radius: 6px;
+         padding: 0.4em 0.8em;
+         font-family: monospace;
+      }
+
+      #timerLabel {
+         font-size: 0.8em;
+         color: #666;
+      }
+
+      #timerValue {
+         font-size: 1.4em;
+      }
+
+      #timerHistory {
+         margin: 0.3em 0 0;
+         padding: 0;
+         list-style: none;
+         font-size: 0.8em;
+         color: #444;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="bodyBlock">
+      <h1>AJAX, four ways</h1>
+      <p>The same two feeds — Flickr photos (JSON) and the NY Times homepage (RSS/XML) —
+         requested and rendered four different ways. Both feeds are cached copies served
+         from this folder.</p>
+
+      <!-- Runs one of the four implementations in ajax-reader.js:
+           1-2 jQuery, 3-4 fetch. The second row runs the same option with a
+           per-item delay, which makes the rendering strategy visible.
+           Wired up on DOMContentLoaded. -->
+      <p id="optionButtons">
+         Approach:
+         <button data-option="1">1</button>
+         <button data-option="2">2</button>
+         <button data-option="3">3</button>
+         <button data-option="4">4</button>
+         &nbsp;&nbsp;With per-item delay:
+         <button data-option="1" data-delay="yes">1</button>
+         <button data-option="2" data-delay="yes">2</button>
+         <button data-option="3" data-delay="yes">3</button>
+         <button data-option="4" data-delay="yes">4</button>
+      </p>
+      <!-- Filled by runOption() with a description of the selected method -->
+      <p id="optionDescription"></p>
+
+      <!-- Timer: current/last run time plus the latest time per run type -->
+      <div id="timer">
+         <div id="timerLabel">—</div>
+         <div id="timerValue">0.00 s</div>
+         <ul id="timerHistory"></ul>
+      </div>
+
+      <div id="nytOutput"></div>
+      <div id="flickrOutput"></div>
+
+   </div>
+</body>
+
+</html>

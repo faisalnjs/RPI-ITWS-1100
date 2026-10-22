@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+   <channel>
+      <title>Jill's Book Club — News</title>
+      <link>https://www.rpi.edu</link>
+      <description>Club news as a real RSS feed — exactly the artifact you built in Lab 4.</description>
+      <item>
+         <title>Next meeting: Thursday at Jill's — porch, if the weather holds</title>
+         <link>https://www.rpi.edu</link>
+         <description>Bring your book. And maybe a sweater.</description>
+      </item>
+      <item>
+         <title>November pick: The Martian</title>
+         <link>https://www.rpi.edu</link>
+         <description>Added to the list by popular click of the Add-a-book button.</description>
+      </item>
+      <item>
+         <title>Dana is bringing cider</title>
+         <link>https://www.rpi.edu</link>
+         <description>Dana also sent her reading list. In JSON. We're proud of Dana.</description>
+      </item>
+   </channel>
+</rss>

@@ -224,6 +224,16 @@ img {
     margin-bottom: 0.5em;
 }
 
+.group > img[alt="RPI Logo"],
+.group > img[alt="RPI Logo"]:hover {
+    transition: all 0.2s ease-in-out;
+    transition-delay: 0.2s;
+}
+
+.group > img[alt="RPI Logo"]:hover {
+    scale: 1.5;
+}
+
 .group h2 {
     transition: all 0.5s ease-in-out;
 }
@@ -343,6 +353,21 @@ code ol > li::before {
 
 ul {
     padding-inline-start: 1.2em;
+}
+
+#weather button {
+    margin: 1em 0;
+}
+
+#additional-weather {
+    z-index: -1;
+    transition: all 0.2s ease-in-out;
+}
+
+#additional-weather:not(.active) {
+    opacity: 0;
+    margin-left: -1em;
+    transition: all 0.2s ease-in-out;
 }
 
 @media (max-width: 40em) {

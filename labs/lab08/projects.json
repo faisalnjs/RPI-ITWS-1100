@@ -1,0 +1,60 @@
+{
+   "projects": [
+      {
+         "number": "Lab 01",
+         "name": "VM, GitHub & Azure Setup",
+         "description": "Setting up Azure VM and GitHub.",
+         "url": "iit/labs/lab01",
+         "date": "2026-09-14"
+      },
+      {
+         "number": "Lab 02",
+         "name": "HTML Resume",
+         "description": "Creating a resume with HTML and CSS.",
+         "url": "iit/labs/lab02",
+         "date": "2026-09-17"
+      },
+      {
+         "number": "Lab 03",
+         "name": "Personal Website",
+         "description": "Restructuring the website for consistent navigation and styling.",
+         "url": "iit/labs/lab03",
+         "date": "2026-09-21"
+      },
+      {
+         "number": "Lab 04",
+         "name": "XML Microformats",
+         "description": "Creating an RSS feed for lab assignments.",
+         "url": "iit/labs/lab04",
+         "date": "2026-09-21"
+      },
+      {
+         "number": "Lab 03b",
+         "name": "Lab 3 Primer: Vibe coding",
+         "description": "Using AI to make HTML and CSS modifications.",
+         "url": "iit/labs/lab03b",
+         "date": "2026-10-01"
+      },
+      {
+         "number": "Lab 05",
+         "name": "JavaScript Form Validation",
+         "description": "Using JavaScript to validate a HTML form.",
+         "url": "iit/labs/lab05",
+         "date": "2026-10-08"
+      },
+      {
+         "number": "Lab 06",
+         "name": "jQuery",
+         "description": "Implement jQuery DOM manipulation and event handling.",
+         "url": "iit/labs/lab06",
+         "date": "2026-10-16"
+      },
+      {
+         "number": "Lab 08",
+         "name": "JSON & AJAX",
+         "description": "Data-driven pages with JSON, AJAX, and live weather.",
+         "url": "iit/labs/lab08",
+         "date": "2026-10-22"
+      }
+   ]
+}

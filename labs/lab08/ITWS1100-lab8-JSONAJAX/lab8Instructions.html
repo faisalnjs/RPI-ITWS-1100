@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <title>Lab 8: JSON &amp; AJAX, Intro ITWS</title>
+   <meta charset="UTF-8" />
+   <style type="text/css">
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #content {
+         margin: 0 auto;
+         padding: 3em 2em;
+         max-width: 800px;
+      }
+
+      h1 {
+         font-size: 1.5em;
+         margin: 0;
+      }
+
+      h2 {
+         font-size: 1.1em;
+         margin-top: 0;
+      }
+
+      h3 {
+         font-size: 1em;
+         margin-top: 0;
+      }
+
+      ol li {
+         margin-bottom: 1em;
+      }
+
+      ul li {
+         margin-bottom: 1em;
+      }
+
+      ul li li {
+         margin-bottom: 0;
+      }
+
+      .pre {
+         white-space: pre;
+         font-family: Courier New, Courier, mono;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="content">
+      <h1>Lab 8: JSON &amp; AJAX</h1>
+      <h2>Intro ITWS</h2>
+
+      <h3>Make your projects page data-driven &mdash; then put live Troy weather on your homepage, with a little
+         motion</h3>
+
+      <ul>
+         <li>
+            <strong>Need a refresher?</strong> Open the completed in-class example below (Jill's Book Club &mdash; the
+            AJAX version), and your notes from lecture &mdash; the fetch pipeline, the XML read, and the two-step
+            weather call are all worked out and runnable there.
+         </li>
+         <li>
+            Starting templates:
+            <ul>
+               <li>
+                  For Lab 8:
+                  <ul>
+                     <li><a target="_blank" href="projects-starter.js">projects-starter.js</a> &mdash; the ask and the
+                        unwrap, done for you as your model</li>
+                     <li><a target="_blank" href="projects-sample.json">projects-sample.json</a> (the <em>shape</em>
+                        for Task 1 &mdash; the content will be yours)</li>
+                  </ul>
+               </li>
+               <li>In-class example &mdash; the completed, working version from class. Open the HTML (with Live Server)
+                  and click every button:
+                  <ul>
+                     <li><a target="_blank" href="ajax-inclass-completed/ajax-inclass.html">ajax-inclass.html</a></li>
+                     <li><a target="_blank" href="ajax-inclass-completed/ajax-inclass.js">ajax-inclass.js</a></li>
+                     <li><a target="_blank" href="ajax-inclass-completed/ajax-inclass.css">ajax-inclass.css</a></li>
+                  </ul>
+               </li>
+               <li>The reader &mdash; <em>AJAX, four ways</em>, from lecture (also in the class zip): the same two
+                  feeds rendered four ways, 1&ndash;2 jQuery and 3&ndash;4 fetch. Options 3&ndash;4 are your model
+                  for this lab &mdash; and 3 vs 4 builds the <em>same</em> markup by concatenation and by template
+                  literal. Re-read it while you work:
+                  <ul>
+                     <li><a target="_blank" href="ajax-reader/ajax-reader.html">ajax-reader.html</a>
+                        &mdash; it runs; click all eight buttons</li>
+                     <li><a target="_blank" href="ajax-reader/ajax-reader.js">ajax-reader.js</a>
+                        &mdash; MAIN at the top, one function per option, map of the file in the header</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            JSON &amp; AJAX Resources:
+            <ul>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN: Using
+                     fetch</a> &mdash; the pipeline from class, in full
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON">MDN on
+                     JSON</a> &mdash; the reference
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer" href="https://jsonlint.com/">jsonlint.com</a>
+                  &mdash; when your projects.json won't load, paste it here; it tells you where it broke
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://www.weather.gov/documentation/services-web-api">api.weather.gov documentation</a>
+                  &mdash; the National Weather Service API from class; no key, no signup
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://github.com/public-apis/public-apis">public-apis list</a> &mdash; if you want to add
+                  <em>more</em> live data beyond the Troy weather, pick an API marked <strong>Auth: No</strong>. An API
+                  key committed to a public repo is compromised the moment you push it &mdash; keyless only for this
+                  lab.
+               </li>
+            </ul>
+         </li>
+         <li>
+            Do the following:
+            <ul>
+               <li>Create an <strong>issue</strong> on your iit repository on github.com describing this lab's work
+                  &mdash; one more piece of the professional workflow: the issue says <em>what</em> and <em>why</em>;
+                  the branch and commits say <em>how</em>.</li>
+               <li>Create a new branch on your personal website repo for lab 8 (github will offer to create the branch
+                  <em>from the issue</em> &mdash; use that).
+               </li>
+               <li>You will now have a working (development) branch of your iit repository on your local machine for
+                  working on lab 8</li>
+               <li>
+                  This lab lives <em>in your existing site</em> &mdash; there is no lab 8 page to build. You will be
+                  changing your <strong>projects page</strong> and your <strong>homepage</strong>.
+               </li>
+               <li>
+                  <strong>Before you start, note what's already done for you:</strong>
+                  <ul>
+                     <li><code>projects-starter.js</code> has the fetch pipeline from class &mdash; ask &rarr; unwrap
+                        &rarr; use. The ask and the unwrap are written; every task in this lab is a different
+                        "use".</li>
+                     <li><strong>jQuery is optional in this lab.</strong> <code>fetch</code> is built into the browser,
+                        and the Task 5 enhancement can be done with jQuery <em>or</em> vanilla JavaScript + CSS3.
+                        If you use jQuery anywhere, use the 4.0.0 copy from Lab 6 &mdash; served from
+                        <em>your</em> site, like everything else.
+                     </li>
+                     <li><strong>No <code>alert()</code> anywhere in this lab</strong>, no <code>onclick=</code>
+                        attributes, and all JavaScript external to the HTML.</li>
+                     <li>This lab <em>must</em> run over http &mdash; Live Server locally, your deployed site for real.
+                        In Lab 6 we said a double-clicked <code>file://</code> page can't fetch and promised the why.
+                        You have it now &mdash; it goes in your README (Task 6).</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 1 &mdash; your projects, as data.</strong> Create a file named
+                  <code>projects.json</code> &mdash; an object holding an array with one
+                  object per project you've built this semester (at least four: Labs 2, 3, 5, 6&hellip;). Follow the
+                  <em>structure</em> (not the property names) of
+                  <a target="_blank" href="projects-sample.json">projects-sample.json</a>: every
+                  project needs at least a <code>name</code>, a <code>description</code>, and a <code>url</code> that
+                  works from your projects page.
+                  <ul>
+                     <li><strong>Put it where it belongs.</strong> This file &mdash; and every other file you add in
+                        this lab &mdash; goes where your <strong>information architecture</strong> says it should,
+                        <em>not</em> in the root of your site. If your IA has no sensible home for data files or
+                        scripts, extend it: adding a folder is a design decision, and making it is part of the
+                        work.
+                     </li>
+                     <li><strong>Name your properties for what they mean.</strong> A property named <code>a</code>
+                        tells the next developer (including you, in three weeks) nothing. Add more properties if your
+                        menu can use them &mdash; a date, a thumbnail image &mdash; and name those honestly too.</li>
+                     <li>Mind the format rules (remember them?): double quotes everywhere, no comma after the last
+                        entry, no comments. <a target="_blank" href="https://jsonlint.com/">jsonlint.com</a> when it
+                        won't load.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 2 &mdash; render the menu.</strong> Copy <code>projects-starter.js</code> where it
+                  belongs per your IA (as above) and rename it <code>projects.js</code>, link it from the page, and
+                  finish the "use": build one
+                  menu entry per project with a <strong>template literal</strong> and insert the whole list into the
+                  page. Then <strong>delete your hardcoded project list from the HTML</strong> &mdash; the JSON is the
+                  menu now.
+                  <ul>
+                     <li>Put a short "Loading projects&hellip;" message in the element the menu lands in, and add a
+                        <code>.catch</code> that replaces it with a readable error message. A user who sees a blank
+                        page where the menu should be has no idea whether to wait, reload, or leave &mdash; never
+                        leave them guessing.
+                     </li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 3 &mdash; the payoff.</strong> Add one more project record &mdash; this lab &mdash; to
+                  <code>projects.json</code>. Touch <em>nothing else</em>. Reload.
+                  <ul>
+                     <li>In your <strong>README</strong>, explain in your own words what just happened and why it
+                        matters &mdash; think about what you used to have to edit to add a project, and what you edit
+                        now. There's a name for keeping the data out of the markup; from here on, this is how your
+                        menu grows.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 4 &mdash; live Troy weather on your homepage.</strong> Your site has shown the same
+                  thing to every visitor since Lab 3. Fix that: add a small element to your <strong>homepage</strong>
+                  that shows the current forecast for <strong>Troy, NY</strong>, fetched from
+                  <code>api.weather.gov</code> when the page loads and rendered <em>inline</em> &mdash; a sentence or
+                  a small card that belongs on the page, not a dump of JSON.
+                  <ul>
+                     <li>It's the two-step from class: ask <code>/points/42.7298,-73.6789</code> (Troy &mdash; the
+                        campus you're sitting on), follow the <code>forecast</code> URL it hands back, render
+                        <code>periods[0]</code>. The in-class completed example has the full shape.
+                     </li>
+                     <li><strong>NO api keys anywhere in your repo</strong> &mdash; a key committed to a public repo
+                        is compromised the moment you push it. (api.weather.gov doesn't need one; that's part of why
+                        we use it.)</li>
+                     <li>Be a good citizen: one request per page load. No polling loops, no hammering someone's free
+                        API.</li>
+                     <li>This element should also fail politely &mdash; if the API is down, your homepage still works
+                        and says something sensible.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 5 &mdash; make it move.</strong> A page that changes <em>data</em> should feel alive
+                  too. Enhance your homepage with <strong>at least one</strong> visual effect tied to the weather
+                  element &mdash; built with <strong>jQuery or with vanilla JavaScript + CSS3</strong>, your choice.
+                  Two suggestions (either one satisfies the task, and both together look sharp):
+                  <ul>
+                     <li><strong>Fade the weather in.</strong> Hide the weather card until the fetch resolves, then
+                        fade or slide it into view &mdash; jQuery's <code>.hide()</code>/<code>.fadeIn()</code>, or a
+                        CSS3 <code>opacity</code>/<code>transition</code> plus a class toggle.</li>
+                     <li><strong>Click to expand the extended forecast.</strong> You already have
+                        <code>periods[1&ndash;3]</code> in the same response &mdash; render them hidden, and let a
+                        click on the weather card reveal them: jQuery's <code>.slideToggle()</code>, or a CSS3
+                        <code>max-height</code> transition plus a class toggle. No second request &mdash; the data is
+                        already in your hands.
+                     </li>
+                     <li>Your own idea is welcome too &mdash; as long as it's on the homepage, triggered by the data
+                        arriving or by the user, and not an <code>alert()</code> in a party hat.</li>
+                     <li>Rules still apply: no <code>onclick=</code> attributes (use <code>addEventListener</code> or
+                        jQuery's <code>.on()</code>), JavaScript external to the HTML, and if it's jQuery, it's the
+                        Lab 6 copy served from your site.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 6 &mdash; the README.</strong> Along with the usual links, your README explains two
+                  things in your own words:
+                  <ul>
+                     <li>Why the <code>file://</code> version of your page can't fetch, and why the served one can
+                        &mdash; the policy has a name; use it, and say what it protects. Then the flip side: your
+                        homepage calls <code>weather.gov</code> &mdash; a <em>different</em> origin &mdash; and it
+                        works. Why was that allowed? That mechanism has a name too; use it.</li>
+                     <li>Your Task 3 explanation &mdash; what changed about how your projects page grows.</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            Guidelines:
+            <ul>
+               <li>The HTML and CSS must validate.</li>
+               <li>Don&apos;t forget the README file &mdash; with your Task 3 and Task 6 explanations, plus
+                  links to your homepage, your projects page, and your github repo.</li>
+               <li>
+                  When complete, commit your changes to your working (lab 8) branch of your iit repository on your local
+                  machine
+               </li>
+               <li>
+                  Push your changes to your iit repository on github.com
+               </li>
+               <li>
+                  Create a pull request to merge your working (lab 8) branch into your main branch &mdash; reference
+                  your issue in the PR so the merge closes it
+               </li>
+               <li>
+                  Complete the merge on github.com to merge your changes back into main.
+               </li>
+               <li>
+                  Deploy your changes to your personal website &mdash; and check the weather element on the
+                  <em>deployed</em> site, not just Live Server.
+               </li>
+
+               <li><strong>Rubric:</strong> You will be graded on
+                  <ul>
+                     <li>Creativity (20 pts) &mdash; the lab says what has to work; it doesn't say what it should
+                        look like. That part is yours:
+                        <ul>
+                           <li>Task 5, the enhancement &mdash; going past the two suggestions, and making whatever
+                              you choose feel like it belongs on the page</li>
+                           <li>Task 4, the weather &mdash; presented as something a visitor would want to read, not
+                              a dump of whatever the API returned</li>
+                           <li>Tasks 1&ndash;2, the menu &mdash; extra properties you actually use (a date, a
+                              thumbnail), and a menu styled as part of your site</li>
+                        </ul>
+                     </li>
+                     <li>Code Formatting (5 pts),</li>
+                     <li>Completeness (35 pts)</li>
+                     <li>Environments/Workflow (40 pts)
+                        <ul>
+                           <li>Development (issue/checkout/branch)</li>
+                           <li>Staging (push back to github)</li>
+                           <li>Production (PR to main)</li>
+                           <li>Deployment</li>
+                        </ul>
+                     </li>
+                     <li>Deductions: <strong>&minus;5</strong> if your HTML or CSS does not validate;
+                        <strong>&minus;5</strong> if your security requirements aren't met &mdash; the site served
+                        securely, and no API keys in your repo.
+                     </li>
+                  </ul>
+               </li>
+
+               <li>
+                  JavaScript should be indented as shown:
+                  <ul>
+                     <li>2 or 3 spaces (consistent and not tabs) for indents.</li>
+                     <li>Always use curly braces on control statements (if, else, etc) as discussed in class.</li>
+                     <li>Declare variables with <code>let</code> or <code>const</code> &mdash; never <code>var</code>.
+                     </li>
+                     <li>Use only one blank line between lines when you choose to use them.</li>
+                     <li>Layout should look like
+                        <!-- prettier-ignore -->
+                        <span class="pre">
+                           if (expr) {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           } else {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           }
+                        </span>
+                     </li>
+                  </ul>
+               </li>
+               <li>
+                  Your website must be secure as required by Lab 1 &mdash; see the security deduction above.
+               </li>
+               <li><strong>This lab is due by midnight on date shown in LMS</strong></li>
+            </ul>
+         </li>
+      </ul>
+
+
+   </div>
+</body>
+
+</html>
