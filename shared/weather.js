@@ -1,12 +1,15 @@
 const weatherContainer = document.getElementById("weather");
 if (weatherContainer) (async () => {
    try {
-      const position = await new Promise((resolve, reject) => {
-         navigator.geolocation.getCurrentPosition(resolve, reject);
-      });
-      let { latitude, longitude } = position.coords;
-      if (latitude) latitude = latitude.toFixed(4);
-      if (longitude) longitude = longitude.toFixed(4);
+      let latitude, longitude;
+      try {
+         const position = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject);
+         });
+         let { latitude, longitude } = position.coords;
+         if (latitude) latitude = latitude.toFixed(4);
+         if (longitude) longitude = longitude.toFixed(4);
+      } catch { }
       const weather = await fetch(`https://api.weather.gov/points/${latitude || '42.7298'},${longitude || '-73.6789'}`, {
          headers: {
             "User-Agent": "(nageefrpi.eastus.cloudapp.azure.com, nageef@rpi.edu)"
