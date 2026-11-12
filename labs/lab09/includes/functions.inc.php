@@ -23,6 +23,7 @@ function buildMenu() {
    $menu = [
       'index.php' => 'Actors',
       'movies.php' => 'Movies',
+      'movie_actors.php' => 'Movie Actors',
    ];
    $current = basename($_SERVER['SCRIPT_NAME']);
 
