@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <title>Lab 9: PHP &amp; MySQL, Intro ITWS</title>
+   <meta charset="UTF-8" />
+   <style type="text/css">
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #content {
+         margin: 0 auto;
+         padding: 3em 2em;
+         max-width: 800px;
+      }
+
+      h1 {
+         font-size: 1.5em;
+         margin: 0;
+      }
+
+      h2 {
+         font-size: 1.1em;
+         margin-top: 0;
+      }
+
+      h3 {
+         font-size: 1em;
+         margin-top: 0;
+      }
+
+      ol li {
+         margin-bottom: 1em;
+      }
+
+      ul li {
+         margin-bottom: 1em;
+      }
+
+      ul li li {
+         margin-bottom: 0;
+      }
+
+      .pre {
+         white-space: pre;
+         font-family: Courier New, Courier, mono;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="content">
+      <h1>Lab 9: PHP &amp; MySQL</h1>
+      <h2>Intro ITWS</h2>
+
+      <h3>Movies and actors: build a database in phpMyAdmin, then finish the PHP program that reads and writes
+         it</h3>
+
+      <ul>
+         <li>
+            <strong>Need a refresher?</strong> The actors page in the starter (<code>index.php</code>) is
+            <em>complete</em> and commented line by line &mdash; it is your model for everything you write in this
+            lab. The <strong>PHP + MariaDB</strong> deck (read it first) walks through the same pattern:
+            connect, prepare, bind, execute, escape on the way out, redirect after a change. Its
+            <em>checklist</em> slide is the whole lab on one page, and its <em>movies and actors</em> slide
+            previews Tasks 2&ndash;5. We will do much of the setup together in the lab session on
+            <strong>Thursday, November 12</strong>.
+         </li>
+         <li>
+            Starting template:
+            <ul>
+               <li>
+                  <strong>ITWS1100-lab9-PHPMySQL.zip</strong> from StrideLMS. Inside:
+                  <ul>
+                     <li><code>iit-lab9start.sql</code> &mdash; creates the <code>movies</code> table and adds five
+                        movies (Task 1)</li>
+                     <li><code>index.php</code> &mdash; the <strong>actors</strong> page, complete: list, add (with
+                        validation), delete</li>
+                     <li><code>movies.php</code> &mdash; the <strong>movies</strong> page, a commented
+                        <em>TODO</em> skeleton: that's yours (Task 6)</li>
+                     <li><code>includes/</code> &mdash; the pieces every page shares: <code>init.inc.php</code>
+                        (settings + database connection), <code>functions.inc.php</code> (<code>h()</code>,
+                        <code>redirect()</code>, the tab menu), <code>head.inc.php</code>,
+                        <code>menu.inc.php</code>, <code>foot.inc.php</code>, and
+                        <code>config.example.inc.php</code></li>
+                     <li><code>resources/</code> &mdash; the stylesheet, and a few lines of JavaScript that ask
+                        &ldquo;are you sure?&rdquo; before a delete</li>
+                     <li><code>.gitignore</code> &mdash; keeps your password file out of git (hidden on a Mac:
+                        <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> in Finder shows it)</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            PHP &amp; MySQL Resources:
+            <ul>
+               <li>
+                  <strong>ITWS1100-F26-PHP-MariaDB.pptx</strong> and
+                  <strong>ITWS1100-F26-PHP-MariaDB-examples.zip</strong> &mdash; on the Lab 9 day of the StrideLMS
+                  schedule: connecting, prepared statements, the checklist, and runnable examples
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php">PHP manual:
+                     mysqli prepared statements</a> &mdash; <code>prepare</code> / <code>bind_param</code> /
+                  <code>execute</code> / <code>get_result</code>, from class
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://www.php.net/manual/en/function.htmlspecialchars.php">PHP manual:
+                     htmlspecialchars</a> &mdash; what our <code>h()</code> helper calls
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://mariadb.com/kb/en/create-table/">MariaDB: CREATE TABLE</a> and
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://mariadb.com/kb/en/joins/">MariaDB: joins</a> &mdash; the reference
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://docs.phpmyadmin.net/en/latest/">phpMyAdmin documentation</a> &mdash; Import,
+                  Export, and the SQL tab
+               </li>
+               <li>
+                  <a target="_blank" rel="noopener noreferrer"
+                     href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP:
+                     SQL injection prevention</a> &mdash; why every query with user input is a prepared statement
+               </li>
+            </ul>
+         </li>
+         <li>
+            Do the following:
+            <ul>
+               <li>Create an <strong>issue</strong> on your iit repository on github.com describing this lab's work.
+               </li>
+               <li>Create a new branch on your iit repo for lab 9 (github will offer to create the branch <em>from
+                     the issue</em> &mdash; use that).</li>
+               <li>You will now have a working (development) branch of your iit repository on your local machine for
+                  working on lab 9</li>
+               <li>Add a <code>lab9</code> folder to your iit repo (next to your other labs) and unzip the
+                  <em>contents</em> of the zip into it &mdash; so <code>lab9/index.php</code>,
+                  <code>lab9/includes/</code>, and so on.</li>
+               <li>
+                  <strong>Before you start, note what's different about this lab:</strong>
+                  <ul>
+                     <li><strong>PHP runs on a server, so this lab runs on your Azure VM</strong> (Apache, MariaDB
+                        and phpMyAdmin, all installed in Lab 1). Opening <code>index.php</code> in a browser from
+                        your laptop shows you source code, not a page. You will edit on your laptop, commit, push
+                        the lab 9 branch, and <em>pull it on the VM</em> to test &mdash; over and over. On the VM,
+                        in your iit repo (<code>cd /var/www/html/iit</code>): <code>git fetch</code>, then <code>git switch lab9</code> (use your
+                        branch's name) the first time, and <code>git pull</code> every time after that.</li>
+                     <li><strong>Your database password never goes in git.</strong> The pages read it from
+                        <code>includes/config.inc.php</code>, which the included <code>.gitignore</code> keeps out
+                        of your repo. That also means <code>git pull</code> will never bring it to the VM:
+                        you create it <em>on the VM</em> (Task 1).</li>
+                     <li><strong>Every query that includes user input is a prepared statement.</strong>
+                        <code>$db-&gt;query()</code> is only for fixed SQL with no input in it. Every value you
+                        output goes through <code>h()</code>. After every add or delete, the page redirects
+                        (POST &rarr; redirect &rarr; GET). <code>index.php</code> does all three; copy its
+                        pattern.</li>
+                     <li>You will see a database error on the actors page until you finish Task 2, and the movies
+                        page says <em>&ldquo;Not built yet&rdquo;</em> until you finish Task 6. That's expected.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 1 &mdash; the database.</strong> On your VM:
+                  <ul>
+                     <li>In phpMyAdmin (<code>https://<em>yourFQDN</em>/iit/phpmyadmin</code>), create a new database
+                        named <code>iit</code> with the collation <code>utf8mb4_general_ci</code>.</li>
+                     <li>Select <code>iit</code> on the left, open the <strong>Import</strong> tab, and import
+                        <code>iit-lab9start.sql</code>. You should now have a <code>movies</code> table with five
+                        movies.</li>
+                     <li>Give the program its <em>own</em> database user, allowed to read and change rows in
+                        <code>iit</code> and nothing else (<em>least privilege</em>: you create the tables in
+                        phpMyAdmin, so the program never needs to). In an ssh session on the VM run
+                        <code>sudo mariadb</code>, then (pick your own password):
+                        <!-- prettier-ignore -->
+                        <span class="pre">
+CREATE USER 'iituser'@'localhost' IDENTIFIED BY 'your-own-password';
+GRANT SELECT, INSERT, UPDATE, DELETE ON iit.* TO 'iituser'@'localhost';
+exit</span>
+                     </li>
+                     <li>Still on the VM, in your <code>lab9/includes</code> folder:
+                        <code>cp config.example.inc.php config.inc.php</code>, then edit
+                        <code>config.inc.php</code> (<code>nano config.inc.php</code>) and fill in that user and
+                        password. Do the same on your laptop if you run PHP locally &mdash; but never
+                        <code>git add</code> it.</li>
+                     <li>If phpMyAdmin won't let you create a database, your phpMyAdmin login needs more
+                        privileges: <code>sudo mariadb</code>, then
+                        <code>GRANT ALL ON *.* TO 'phpmyadmin'@'localhost';</code> and <code>exit</code>.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 2 &mdash; the actors table.</strong> Using the <code>CREATE TABLE</code> in
+                  <code>iit-lab9start.sql</code> as your guide, create a table named <code>actors</code> (the
+                  <strong>SQL</strong> tab, or the <em>Create table</em> form in phpMyAdmin) with four fields: an
+                  auto-increment primary key, the actor's first name(s), last name, and date of birth (a
+                  <code>DATE</code>).
+                  <ul>
+                     <li><strong>The field names must match the code.</strong> Read <code>index.php</code> and use
+                        exactly the names its SQL uses &mdash; a typo here is a database error on the page.</li>
+                     <li>Reload the actors page on your VM: the error is gone and you see an empty list.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 3 &mdash; add your actors.</strong> Add at least <strong>five</strong> actors of
+                  your own choosing &mdash; with the actors page on your VM, or with <code>INSERT</code>
+                  statements in phpMyAdmin (the <code>INSERT</code> in <code>iit-lab9start.sql</code> is the
+                  pattern). At least <strong>three</strong> must be born before <code>1960-01-01</code> (the dates
+                  may be made up). Choose actors who appear in the five movies, or add their movies in Task 6
+                  &mdash; you'll need the connections in Task 5.
+               </li>
+               <li>
+                  <strong>Task 4 &mdash; query and export.</strong> In phpMyAdmin's <strong>SQL</strong> tab,
+                  write a query for every actor born <em>on or after</em> January 1, 1960 (dates are strings in
+                  <code>yyyy-mm-dd</code> form &mdash; in single quotes). Run it, then use <strong>Export</strong>
+                  under the results (<em>Query results operations</em>), format <strong>CSV for MS Excel</strong>.
+                  Save the file as <code>actors.csv</code> in your <code>lab9</code> folder. Open it and check: only
+                  the actors born on or after 1960 belong in it.
+               </li>
+               <li>
+                  <strong>Task 5 &mdash; connect movies and actors.</strong> One movie has many actors; one actor
+                  is in many movies. Neither table can hold that by itself, so create a third,
+                  <strong>relationship</strong> (junction) table named <code>movie_actors</code>: one row per
+                  movie&ndash;actor pair.
+                  <ul>
+                     <li>Two fields, <code>movieid</code> and <code>actorid</code>, each the <em>same type</em> as
+                        the primary key it points to (look at the Structure tab of each table).</li>
+                     <li>Make the <em>pair</em> the primary key, so the same actor can't be added to the same movie
+                        twice.</li>
+                     <li>Recommended: make each field a <strong>foreign key</strong> (phpMyAdmin: the table's
+                        Structure tab &rarr; <em>Relation view</em>) with <code>ON DELETE CASCADE</code>, so deleting
+                        a movie or an actor also removes its links. Without it, MariaDB will (rightly) refuse to
+                        delete a movie that still has actors linked to it.</li>
+                     <li>Insert at least <strong>five</strong> rows, including at least one movie with two or more
+                        actors.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Task 6 &mdash; finish <code>movies.php</code>.</strong> The comments at the top of
+                  <code>movies.php</code> list everything the finished page must do. In short: the same three jobs
+                  as the actors page, for movies.
+                  <ul>
+                     <li><strong>List</strong> every movie (title and year) in a table.</li>
+                     <li><strong>Add</strong> a movie with a form: a title is required, the year is optional but, if
+                        given, four digits. Show the errors above the form and keep what the user typed in the
+                        fields. Insert with a <strong>prepared statement</strong>, then redirect.</li>
+                     <li><strong>Delete</strong> a movie with a button on its row &mdash; a small POST form, like
+                        the actors table, never a link. Prepared statement, then redirect.</li>
+                     <li>Every value you echo goes through <code>h()</code> &mdash; including the ones that came
+                        from your own database.</li>
+                     <li>Check the field names in phpMyAdmin before you write any SQL.</li>
+                     <li>Test it the way a grader will: add a movie with an apostrophe in the title (<em>Ocean's
+                           Eleven</em>), try to add one with no title, delete one, press Reload after each.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Extra credit &mdash; movies and their actors.</strong> Add a third tab (one line in
+                  <code>buildMenu()</code>) and a new page that lists every movie with the names of its actors,
+                  using <strong>one query</strong> that <code>JOIN</code>s <code>movies</code>,
+                  <code>movie_actors</code> and <code>actors</code>. A movie with no actors yet should still be
+                  listed.
+               </li>
+               <li>
+                  <strong>Task 7 &mdash; export the whole database (do this last).</strong> Click <code>iit</code>
+                  in phpMyAdmin's left column (the <em>database</em>, not a table), open <strong>Export</strong>,
+                  format <strong>SQL</strong>, and save it as <code>iit.sql</code> in your <code>lab9</code> folder.
+                  Open the file and check it has all three tables &mdash; structure <em>and</em> data &mdash; not
+                  just the last table you looked at.
+               </li>
+               <li>
+                  <strong>README.</strong> Along with the usual links, explain in your own words (a few sentences
+                  each):
+                  <ul>
+                     <li>What a prepared statement protects against, and why <code>$_POST</code> data never goes
+                        straight into a SQL string.</li>
+                     <li>Why the pages run every value through <code>h()</code> before echoing it &mdash; even
+                        values that came from your own database.</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+         <li>
+            Guidelines:
+            <ul>
+               <li>The HTML your pages produce must validate (View Source on the VM, paste it into the
+                  validator), and so must the CSS.</li>
+               <li>Don&apos;t forget the README file &mdash; with your two explanations, plus links to your lab 9
+                  actors page and movies page on your VM, and to your github repo.</li>
+               <li>Your <code>lab9</code> folder must contain <code>actors.csv</code> and <code>iit.sql</code>
+                  &mdash; and must <em>not</em> contain <code>includes/config.inc.php</code>. Check github.com
+                  before you open the PR: if your password is there, change it on the VM and tell us.</li>
+               <li>
+                  When complete, commit your changes to your working (lab 9) branch of your iit repository on your local
+                  machine
+               </li>
+               <li>
+                  Push your changes to your iit repository on github.com
+               </li>
+               <li>
+                  Create a pull request to merge your working (lab 9) branch into your main branch &mdash; reference
+                  your issue in the PR so the merge closes it
+               </li>
+               <li>
+                  Complete the merge on github.com to merge your changes back into main.
+               </li>
+               <li>
+                  Deploy: on your VM, <code>git switch main</code> and <code>git pull</code> &mdash; then check the
+                  actors and movies pages on the <em>deployed</em> site.
+               </li>
+
+               <li><strong>Rubric:</strong> You will be graded on
+                  <ul>
+                     <li>Validity (10 pts),</li>
+                     <li>Code Formatting (15 pts),</li>
+                     <li>Completeness (35 pts)</li>
+                     <li>Environments/Workflow (40 pts)
+                        <ul>
+                           <li>Development (issue/checkout/branch)</li>
+                           <li>Staging (push back to github)</li>
+                           <li>Production (PR to main)</li>
+                           <li>Deployment</li>
+                        </ul>
+                     </li>
+                     <li>Extra credit: up to 5 bonus points for the movies-and-actors tab</li>
+                  </ul>
+               </li>
+
+               <li>
+                  PHP should be indented as shown:
+                  <ul>
+                     <li>2 or 3 spaces (consistent and not tabs) for indents.</li>
+                     <li>Always use curly braces on control statements (if, else, foreach, etc) as discussed in
+                        class.</li>
+                     <li>Use only one blank line between lines when you choose to use them.</li>
+                     <li>Layout should look like
+                        <!-- prettier-ignore -->
+                        <span class="pre">
+                           if ($expr) {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           } else {
+                           &nbsp;&nbsp;&nbsp;statement;
+                           }
+                        </span>
+                     </li>
+                  </ul>
+               </li>
+               <li>
+                  Your website must be secure as required by Lab 1: if it is not
+                  yet secure by the time Lab 9 is graded, you will be deducted 20 points.
+               </li>
+               <li><strong>This lab is due by 11:59 PM on Monday, November 16, 2026 (the date shown in
+                     StrideLMS)</strong></li>
+            </ul>
+         </li>
+         <li id="extensions">
+            <strong>Optional extensions (not graded).</strong> Finished, and want to keep going? These build on
+            the same app. They are optional and are <em>not</em> part of the rubric &mdash; do the graded tasks
+            first. If you try one, give it its own tab in <code>buildMenu()</code> with a label that says it's an
+            extension, and mention it in your README. The same rules apply as everywhere else in the lab: a
+            prepared statement for every query that includes input, <code>h()</code> on every value you echo,
+            and POST &rarr; redirect &rarr; GET after every change.
+            <ul>
+               <li>
+                  <strong>Extension A &mdash; link actors to movies.</strong> A page that does Task 5's job without
+                  phpMyAdmin: pick a movie and an actor from two dropdowns (<code>&lt;select&gt;</code>, filled
+                  from the database) and <code>INSERT</code> the pair into <code>movie_actors</code>. On the same
+                  page, list one movie's cast, each actor with a <em>Remove</em> button that deletes just that
+                  <em>link</em> (a POST form, never a link).
+                  <ul>
+                     <li>Both ids arrive as text: turn them into integers and bind them with <code>'i'</code>.</li>
+                     <li>Try linking the same actor to the same movie twice. Your primary key refuses it, and with
+                        <code>mysqli_report</code> on that is an exception. Catch it (the error code for a
+                        duplicate key is 1062) and show a friendly message above the form instead of a database
+                        error.</li>
+                     <li>Removing a link uses <em>both</em> ids in the <code>WHERE</code>. Check in phpMyAdmin that
+                        the movie and the actor are still there afterwards.</li>
+                     <li>Choosing which movie's cast to show only <em>reads</em>, so that can be a
+                        <code>method="get"</code> form, and the movie id ends up in the URL
+                        (<code>?movieid=3</code>) &mdash; which Extension B can link to.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Extension B &mdash; search.</strong> One search box that finds movies by title and actors
+                  by name, using <code>LIKE</code>.
+                  <ul>
+                     <li>A search changes nothing, so the form is <code>method="get"</code>: no redirect needed,
+                        and the results page can be bookmarked.</li>
+                     <li>The search term is user input, so this is a prepared statement too. The SQL stays
+                        <code>... WHERE title LIKE ?</code>; the <code>%</code> wildcards go around the term in
+                        the <em>value you bind</em>, not in the SQL string. Never build
+                        <code>"LIKE '%" . $term . "%'"</code> &mdash; that is exactly the SQL injection your
+                        README explains.</li>
+                     <li>Inside <code>LIKE</code>, <code>%</code> and <code>_</code> in the term are wildcards
+                        too. Search for <code>%</code>: does everything match? Look up how to escape them
+                        (hint: <code>addcslashes()</code>).</li>
+                     <li>Echo the term back (&ldquo;Results for &hellip;&rdquo;) through <code>h()</code>, and test
+                        with <em>Ocean's</em>. Make each result link to the movie's cast (Extension A), or to the
+                        movies tab if you didn't do A.</li>
+                  </ul>
+               </li>
+               <li>
+                  <strong>Extension C &mdash; suggestions as you type (AJAX, from the other side).</strong> In Lab
+                  8 you used <code>fetch()</code> to read JSON someone else served. Now serve it yourself: a small
+                  PHP file, e.g. <code>api/actors.php?q=clo</code>, that replies with a JSON array of up to 10
+                  matching actor names, and a few lines of JavaScript on the search page that call it as the user
+                  types and show the names as suggestions.
+                  <ul>
+                     <li>The PHP file outputs only JSON: send
+                        <code>header('Content-Type: application/json')</code> first, then
+                        <code>echo json_encode($names);</code>. Same prepared <code>LIKE ?</code> as Extension B,
+                        plus <code>LIMIT 10</code>. Open the URL in your browser to check it before writing any
+                        JavaScript.</li>
+                     <li>You don't need <code>h()</code> in the JSON file: <code>json_encode()</code> handles the
+                        quoting, and it isn't HTML. The escaping happens where the names reach the page: in
+                        JavaScript, set <code>option.value</code> or <code>textContent</code>, never
+                        <code>innerHTML</code>.</li>
+                     <li>The simplest suggestion list is a <code>&lt;datalist&gt;</code> connected to the search
+                        box with <code>list="..."</code>: the browser draws the dropdown and makes it work with the
+                        keyboard and screen readers.</li>
+                     <li>Don't send a request on every keystroke: wait until typing pauses for about 200 ms
+                        (&ldquo;debounce&rdquo; with <code>setTimeout</code>/<code>clearTimeout</code>). Use
+                        <code>encodeURIComponent()</code> on the term in the URL.</li>
+                     <li>Vanilla JavaScript only (no jQuery), <code>const</code>/<code>let</code>. Turn JavaScript
+                        off and check: the search must still work as a plain form.</li>
+                  </ul>
+               </li>
+            </ul>
+         </li>
+      </ul>
+
+
+   </div>
+</body>
+
+</html>
