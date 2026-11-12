@@ -1,0 +1,238 @@
+/* iit.css - Lab 9 PHP & MySQL (the same app as always, freshened up) */
+
+:root {
+   --page-bg: #333;
+   --panel-bg: #fff;
+   --text: #1a1a1a;
+   --muted: #555;
+   --header-text: #eee;
+   --tab-bg: #e4e4e4;
+   --rule: #888;
+   --accent: #00539c;
+   --stripe: #f3f3ea;
+   --head-bg: #e2e2d0;
+   --error-bg: #fdecee;
+   --error-border: #b3001b;
+   --success-bg: #eaf5ea;
+   --success-border: #2e6b2e;
+   --todo-bg: #fff8d6;
+}
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+   margin: 0;
+   font-family: Georgia, "Times New Roman", serif;
+   line-height: 1.5;
+   color: var(--text);
+   background-color: var(--page-bg);
+}
+
+/* header + tabs */
+.site-header {
+   max-width: 760px;
+   margin: 0 auto;
+   padding: 1.5rem 1rem 0;
+   color: var(--header-text);
+}
+
+.site-title {
+   margin: 0 0 0.5rem;
+   font-family: Palatino, "Palatino Linotype", "Times New Roman", serif;
+   font-size: 1.75rem;
+   font-variant: small-caps;
+   text-align: right;
+}
+
+.menu {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.5rem;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.menu a {
+   display: block;
+   padding: 0.35rem 1.25rem;
+   color: var(--text);
+   background-color: var(--tab-bg);
+   text-decoration: none;
+   border-radius: 4px 4px 0 0;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+   text-decoration: underline;
+}
+
+.menu a[aria-current="page"] {
+   background-color: var(--panel-bg);
+   font-weight: bold;
+}
+
+/* the white panel */
+main {
+   max-width: 760px;
+   margin: 0 auto;
+   padding: 1rem 1.5rem 2rem;
+   background-color: var(--panel-bg);
+   border-bottom: 2px solid var(--rule);
+}
+
+h1 {
+   margin: 0.5rem 0 1rem;
+   font-size: 1.6rem;
+}
+
+h2 {
+   margin: 1.5rem 0 0.75rem;
+   padding: 0.2rem 0.5rem;
+   font-size: 1.1rem;
+   color: var(--header-text);
+   background-color: #555;
+}
+
+/* messages */
+.message {
+   margin: 1rem 0;
+   padding: 0.75rem 1rem;
+   border-left: 5px solid;
+}
+
+.message p,
+.message ul {
+   margin: 0.25rem 0;
+}
+
+.error {
+   background-color: var(--error-bg);
+   border-color: var(--error-border);
+}
+
+.success {
+   background-color: var(--success-bg);
+   border-color: var(--success-border);
+}
+
+.todo {
+   padding: 0.75rem 1rem;
+   background-color: var(--todo-bg);
+   border: 1px dashed var(--rule);
+}
+
+/* the add form */
+.add-form {
+   padding: 1rem;
+   border: 1px solid var(--rule);
+}
+
+.field {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 0.25rem 0.75rem;
+   margin-bottom: 0.75rem;
+}
+
+.field label {
+   flex: 0 0 9rem;
+   font-weight: bold;
+}
+
+.field input {
+   flex: 1 1 14rem;
+   max-width: 24rem;
+   padding: 0.3rem 0.4rem;
+   font: inherit;
+   border: 1px solid var(--rule);
+   border-radius: 3px;
+}
+
+.field input[aria-invalid="true"] {
+   border: 2px solid var(--error-border);
+}
+
+.hint {
+   color: var(--muted);
+   font-size: 0.9rem;
+}
+
+button {
+   padding: 0.35rem 1rem;
+   font: inherit;
+   color: #fff;
+   background-color: var(--accent);
+   border: 0;
+   border-radius: 3px;
+   cursor: pointer;
+}
+
+button:hover {
+   background-color: #003d73;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+   outline: 3px solid #ffbf47;
+   outline-offset: 2px;
+}
+
+button.delete {
+   padding: 0.15rem 0.6rem;
+   font-size: 0.9rem;
+   background-color: var(--error-border);
+}
+
+button.delete:hover {
+   background-color: #800014;
+}
+
+/* the lists */
+table.data {
+   width: 100%;
+   border-collapse: collapse;
+   border: 1px solid var(--rule);
+}
+
+.data th,
+.data td {
+   padding: 0.35rem 0.5rem;
+   text-align: left;
+   vertical-align: top;
+}
+
+.data thead th {
+   background-color: var(--head-bg);
+}
+
+.data tbody tr:nth-child(even) {
+   background-color: var(--stripe);
+}
+
+.data form {
+   margin: 0;
+}
+
+/* text for screen readers only */
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+   white-space: nowrap;
+}
+
+.site-footer {
+   max-width: 760px;
+   margin: 1rem auto;
+   padding: 0 1rem;
+   color: #ccc;
+   text-align: center;
+   font-size: 0.9rem;
+}
