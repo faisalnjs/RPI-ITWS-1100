@@ -11,13 +11,18 @@ for (const link of document.querySelectorAll('a.item')) {
     const labs = document.querySelector('#labs .items');
     if (labs) for (const labPath of ['lab01', 'lab02', 'lab03', 'lab03b', 'lab04', 'lab05', 'lab06', 'lab07', 'lab08', 'lab09', 'lab10']) {
         try {
-            const response = await fetch(`./${labPath}`);
-            const readmeResponse = await fetch(`./${labPath}/README.md`);
+            const response = await fetch(`./${labPath}`, {
+                credentials: "omit"
+            });
+            const readmeResponse = await fetch(`./${labPath}/README.md`, {
+                credentials: "omit"
+            });
             let secure = false;
             if (!response.ok || !readmeResponse.ok) secure = true;
             const readmeContent = readmeResponse.ok ? await readmeResponse.text() : '';
             const readmeLines = readmeContent.split(/\r?\n/).map(line => line.trim());
             const hasReadmeTitleAndDescription = !secure && Boolean(readmeLines[2] && readmeLines[2].trim() && readmeLines[3] && readmeLines[3].trim());
+            console.log(`Lab ${labPath}: secure=${secure}, hasReadmeTitleAndDescription=${hasReadmeTitleAndDescription}`);
             const title = hasReadmeTitleAndDescription ? readmeLines[2].trim() : labPath.replace(/^lab/, 'Lab ').replace(/^Lab 0+(?=\d)/, 'Lab ');
             const description = hasReadmeTitleAndDescription ? readmeLines[3].trim() : 'Lab materials and project work.';
             const link = document.createElement('a');
@@ -39,17 +44,17 @@ for (const link of document.querySelectorAll('a.item')) {
         }
     }
 
-    const homework = document.querySelector('#homework .items');
-    if (homework) for (let i = 0; i < 100; i++) await fetch(`./hw${String(i).padStart(2, '0')}`)
-        .then((response) => {
-            if (response.ok) {
-                const link = document.createElement('a');
-                link.href = `./hw${String(i).padStart(2, '0')}`;
-                link.classList = 'item';
-                link.textContent = `Homework ${String(i)}`;
-                homework.appendChild(link);
-            }
-        });
+    // const homework = document.querySelector('#homework .items');
+    // if (homework) for (let i = 0; i < 100; i++) await fetch(`./hw${String(i).padStart(2, '0')}`)
+    //     .then((response) => {
+    //         if (response.ok) {
+    //             const link = document.createElement('a');
+    //             link.href = `./hw${String(i).padStart(2, '0')}`;
+    //             link.classList = 'item';
+    //             link.textContent = `Homework ${String(i)}`;
+    //             homework.appendChild(link);
+    //         }
+    //     });
 
     const projects = document.querySelector('#projects .items');
     if (projects) for (let i = 0; i < 100; i++) await fetch(`./project${String(i).padStart(2, '0')}`)
@@ -63,17 +68,17 @@ for (const link of document.querySelectorAll('a.item')) {
             }
         });
 
-    const classwork = document.querySelector('#classwork .items');
-    if (classwork) for (let i = 0; i < 100; i++) await fetch(`./classwork${String(i).padStart(2, '0')}`)
-        .then((response) => {
-            if (response.ok) {
-                const link = document.createElement('a');
-                link.href = `./classwork${String(i).padStart(2, '0')}`;
-                link.classList = 'item';
-                link.textContent = `Classwork ${String(i)}`;
-                classwork.appendChild(link);
-            }
-        });
+    // const classwork = document.querySelector('#classwork .items');
+    // if (classwork) for (let i = 0; i < 100; i++) await fetch(`./classwork${String(i).padStart(2, '0')}`)
+    //     .then((response) => {
+    //         if (response.ok) {
+    //             const link = document.createElement('a');
+    //             link.href = `./classwork${String(i).padStart(2, '0')}`;
+    //             link.classList = 'item';
+    //             link.textContent = `Classwork ${String(i)}`;
+    //             classwork.appendChild(link);
+    //         }
+    //     });
 })();
 
 document.querySelectorAll('[data-grab-md]').forEach(async group => {
