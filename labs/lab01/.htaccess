@@ -2,7 +2,3 @@ AuthType Basic
 AuthName "Restricted Content"
 AuthUserFile /etc/apache2/.htpasswd
 Require valid-user
-
-<Files "README.md">
-    Require all granted
-</Files>
