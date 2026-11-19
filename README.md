@@ -6,14 +6,6 @@
 .gitignore
 index.html
 README.md
-classwork/
-- .htaccess
-- index.html
-- ...
-homework/
-- .htaccess
-- index.html
-- ...
 labs/
 - .htaccess
 - index.html

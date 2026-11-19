@@ -35,9 +35,9 @@ fetch("projects.json")
       const projectsContainer = document.querySelector(".lab8-projects");
       const projectList = data.projects.map(project => `
          <div class="project group">
-            <h2>${project.number}: ${project.name}</h2>
+            <h2>${project.number}: ${project.name}${project.secure ? ' 🔒' : ''}</h2>
             <p>${project.description}</p>
-            <a href="/${project.url}"><button>View Project</button></a>
+            <a href="/${project.url}"${project.secure ? ' title="Password required"' : ''}><button>View Project</button></a>
          </div>
       `).join('');
       projectsContainer.innerHTML = projectList;

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <title>Add SSL to Your Azure Server, Intro ITWS</title>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <style type="text/css">
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #content {
+         margin: 0 auto;
+         padding: 3em 2em;
+         max-width: 800px;
+      }
+
+      h1 {
+         font-size: 1.5em;
+         margin: 0;
+         color: #00539c;
+      }
+
+      h2 {
+         font-size: 1.1em;
+         margin-top: 0;
+      }
+
+      h3 {
+         font-size: 1em;
+         margin-top: 2em;
+         color: #00539c;
+      }
+
+      pre {
+         background: #f4f4f4;
+         border-left: 4px solid #00539c;
+         padding: 0.8em 1em;
+         overflow-x: auto;
+      }
+
+      code {
+         font-family: "Courier New", Courier, monospace;
+      }
+
+      .note {
+         border-left: 4px solid #ffd700;
+         background: #fffbe8;
+         padding: 0.6em 1em;
+         margin: 1em 0;
+      }
+
+      .warning {
+         border-left: 4px solid #ef3340;
+         background: #fdeeee;
+         padding: 0.6em 1em;
+         margin: 1em 0;
+      }
+
+      .checkpoint {
+         border: 1px solid #00539c;
+         border-radius: 6px;
+         background: #f0f6fb;
+         padding: 0.6em 1em;
+         margin: 1em 0;
+      }
+
+      ul li {
+         margin-bottom: 0.4em;
+      }
+   </style>
+</head>
+
+<body>
+   <div id="content">
+      <h1>Add SSL to Your Azure Server</h1>
+      <h2>Intro ITWS &mdash; given with Lab 10 &middot; about 15 minutes</h2>
+
+      <p>Right now your site travels over <strong>http</strong> &mdash; plain text. Anyone on the same network
+         can read everything that moves between a visitor's browser and your server, including any password a
+         visitor types. <strong>SSL</strong> (you'll also hear <strong>TLS</strong> &mdash; the modern name for
+         the same idea) encrypts the whole connection, and the browser shows the padlock. This is also the Lab 1
+         security requirement &mdash; and it's free.</p>
+
+      <p>Two players do the work for us:</p>
+      <ul>
+         <li><strong>Let's Encrypt</strong> &mdash; a nonprofit certificate authority that issues SSL
+            certificates at no cost. A <strong>certificate</strong> is a signed statement that your server
+            really is <code>yourname.eastus.cloudapp.azure.com</code> &mdash; that's why you need your FQDN,
+            not just an IP address.</li>
+         <li><strong>Certbot</strong> &mdash; the tool that proves to Let's Encrypt that you control that name,
+            fetches the certificate, and configures Apache for you.</li>
+      </ul>
+
+      <h3>What &ldquo;creating a certificate&rdquo; means</h3>
+      <p>When you run Certbot in Step 2, four things happen:</p>
+      <ol>
+         <li>Certbot <strong>creates a key pair</strong> on your server: a <strong>private key</strong> (secret;
+            it never leaves your VM) and a matching public key.</li>
+         <li>It sends Let's Encrypt a <strong>certificate request</strong>: &ldquo;please vouch that this public
+            key belongs to <code>yourFQDN</code>.&rdquo;</li>
+         <li>Let's Encrypt checks that you really control that name (it asks your server, over port 80, for a
+            one-time file Certbot put there) and then <strong>signs</strong> the certificate.</li>
+         <li>Certbot <strong>installs</strong> the certificate and private key into Apache and turns on https.</li>
+      </ol>
+      <p>From then on, every browser that connects checks the signature against the Let's Encrypt authority it
+         already trusts, and the two sides agree on an encryption key for the visit.</p>
+
+      <div class="note"><strong>Already have the padlock?</strong> If <code>https://yourFQDN/iit/</code> already loads
+         with a padlock (for example, you set this up earlier in the term), <strong>don't run Certbot again</strong>.
+         Skip to Step 3, then do the checks at the end.</div>
+
+      <h3>Before you start, you need</h3>
+      <ul>
+         <li>Your VM <strong>running</strong>, and your site loading at <code>http://yourFQDN/iit/</code></li>
+         <li>Your <strong>FQDN</strong> from Lab 1 (the long <code>...cloudapp.azure.com</code> name &mdash;
+            it's on your VM's Overview page in the Azure Portal as "DNS name")</li>
+         <li>An SSH session into your VM (the same way you've connected all semester)</li>
+      </ul>
+
+      <div class="note"><strong>NOTE:</strong> https speaks on port <strong>443</strong> (http is port 80).
+         On our class Azure setup, 443 is <strong>already open</strong> at the network level &mdash; you don't
+         have access to the Networking area, and you don't need it. Your job is on the server itself.</div>
+
+      <h3>Step 1 &mdash; Tell Apache its name</h3>
+      <p>Certbot works by matching your FQDN against Apache's configuration &mdash; and the default Ubuntu
+         config never says what the server is called. Tell it, in <code>apache2.conf</code>, and restart so it
+         takes:</p>
+      <pre>echo "ServerName <b>yourFQDN</b>" | sudo tee -a /etc/apache2/apache2.conf
+sudo systemctl restart apache2</pre>
+      <p>(<code>tee -a</code> appends the line to a file you need <code>sudo</code> to write &mdash; the same
+         reason plain <code>&gt;&gt;</code> won't work here.)</p>
+
+      <h3>Step 2 &mdash; Install Certbot and get your certificate</h3>
+      <p>SSH into your VM and run (one line at a time &mdash; read what each says back):</p>
+      <pre>sudo apt update
+sudo apt install -y certbot python3-certbot-apache
+sudo certbot --apache -d <b>yourFQDN</b></pre>
+
+      <div class="warning"><strong>Run Certbot once.</strong> If it fails, read the error and fix the cause first (see
+         <em>If something goes wrong</em> below) before you try again. Let's Encrypt limits how many certificates
+         can be issued: repeated attempts, or re-running it after it worked, can lock you out for a week.</div>
+
+      <p>Certbot asks three questions:</p>
+      <ul>
+         <li><strong>Email:</strong> your RPI email (renewal notices go here)</li>
+         <li><strong>Terms of service:</strong> agree</li>
+         <li><strong>Share email with EFF:</strong> your choice</li>
+      </ul>
+
+      <p>Then it does the rest: proves you control the name, installs the certificate, reconfigures Apache,
+         and sets up the http &rarr; https redirect &mdash; so old links to your site still work.</p>
+
+      <div class="checkpoint"><strong>Checkpoint</strong> &mdash; in your browser:
+         <ul>
+            <li><code>https://yourFQDN/iit/</code> shows your site with a <strong>padlock</strong> in the
+               address bar</li>
+            <li><code>http://yourFQDN/iit/</code> automatically redirects to <code>https://</code></li>
+         </ul>
+      </div>
+
+      <h3>Step 3 &mdash; Look at what you installed</h3>
+      <pre>sudo certbot certificates
+sudo ls -l /etc/letsencrypt/live/<b>yourFQDN</b>/</pre>
+      <p>The first command shows your certificate's domain, its expiry date, and where its files are. The folder
+         holds <code>fullchain.pem</code> (your certificate plus Let's Encrypt's, which is what browsers receive)
+         and <code>privkey.pem</code> (your private key). The private key stays on this server: never copy it
+         anywhere, and never put it in git.</p>
+      <p>In the browser, click the padlock, then the connection or certificate details: <strong>issued to</strong>
+         your FQDN, <strong>issued by</strong> Let's Encrypt, valid for 90 days.</p>
+
+      <h3>Step 4 &mdash; Verify auto-renewal</h3>
+      <p>Let's Encrypt certificates expire every <strong>90 days</strong> &mdash; short on purpose, so a stolen
+         certificate goes stale fast. Certbot already scheduled the renewals; verify it:</p>
+      <pre>sudo certbot renew --dry-run
+sudo systemctl status certbot.timer</pre>
+      <p>The dry run should say "all simulated renewals succeeded," and the timer should show
+         <code>active (waiting)</code>.</p>
+
+      <div class="warning"><strong>Be careful:</strong> renewal only happens while your VM is
+         <strong>running</strong>. If your VM sits stopped past the 90 days, start it and run
+         <code>sudo certbot renew</code> yourself.</div>
+
+      <div class="checkpoint"><strong>Done? Check all of these</strong> (they are what Lab 10, Part 3 grades):
+         <ul>
+            <li><code>https://yourFQDN/iit/</code> loads with a padlock, issued by Let's Encrypt to your FQDN</li>
+            <li><code>http://yourFQDN/</code> and <code>http://yourFQDN/iit/</code> redirect to
+               <code>https://</code></li>
+            <li><code>sudo certbot renew --dry-run</code> says all simulated renewals succeeded</li>
+         </ul>
+      </div>
+
+      <h3>If something goes wrong</h3>
+      <ul>
+         <li><strong>"Could not automatically find a matching server name"</strong> &mdash; the
+            <code>ServerName</code> line from Step 1 is missing or has a typo. Check the end of
+            <code>/etc/apache2/apache2.conf</code> &mdash; it must match the FQDN you gave certbot exactly
+            &mdash; then restart Apache and retry.</li>
+         <li><strong>"Timeout during connect"</strong> &mdash; Let's Encrypt couldn't reach you. Is the VM
+            running? Does <code>http://yourFQDN/iit/</code> still load from your laptop?</li>
+         <li><strong>Certificate issued, but https won't load</strong> &mdash; is Apache actually listening
+            on 443? Check with <code>sudo ss -tlnp | grep 443</code>; if nothing comes back, run
+            <code>sudo a2enmod ssl</code> and <code>sudo systemctl restart apache2</code>.</li>
+         <li><strong>"too many certificates already issued"</strong> or <strong>"too many failed authorizations"</strong>
+            &mdash; you've hit a Let's Encrypt rate limit. Our servers all end in <code>cloudapp.azure.com</code>, which
+            Let's Encrypt can count as one shared name, so this can happen even if it's your first try. You can't fix
+            it on your end, and retrying makes it worse. <strong>Stop, wait a day and try once more; if it still fails,
+            email your instructor</strong> with the exact error and the time you ran it.</li>
+         <li><strong>Anything else</strong> &mdash; ask your AI, but give it the facts: <em>"Certbot --apache
+               failed with [paste the exact error]. Ubuntu 22.04, Apache, my FQDN is [yourFQDN], ports 80 and
+               443 are open on the Azure NSG."</em> Vague question, vague answer.</li>
+      </ul>
+
+      <div class="note"><strong>NOTE:</strong> nothing about your site changed &mdash; same files, same Apache,
+         same deploy workflow. The only difference is that the conversation between your server and every
+         browser is now encrypted. Update the links in your READMEs to <code>https://</code>.</div>
+   </div>
+</body>
+
+</html>
