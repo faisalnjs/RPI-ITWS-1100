@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Lab 10 &middot; Part 3 - SSL / HTTPS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Lab 10 &middot; Part 3 &mdash; SSL / HTTPS</h1>
+  <p><strong>ITWS 1100</strong> &mdash; <a href="index.html">Lab 10 Overview</a></p>
+
+  <nav class="lab-nav">
+    <a href="index.html">Overview</a>
+    <a href="part1-deploy.html">1 &middot; Deploy</a>
+    <a href="part2-security.html">2 &middot; Security</a>
+    <a href="part3-ssl.html" class="active">3 &middot; SSL</a>
+    <a href="part4-autodeploy.html">4 &middot; Auto-Deploy</a>
+  </nav>
+
+  <div class="overview-box">
+    <h3 style="margin-top:0">Goal</h3>
+    <p>Encrypt your site with HTTPS using a free Let&rsquo;s Encrypt certificate. After this part,
+      your site will show a padlock in the browser and all traffic &mdash; including the <code>.htaccess</code>
+      passwords from Part 2 &mdash; will be encrypted.</p>
+  </div>
+
+  <p>Without SSL, everything travels in plain text. Anyone on the same network could intercept the
+    passwords your visitors type into the <code>.htaccess</code> prompts. SSL encrypts the entire connection
+    between the browser and your server.</p>
+
+  <p>We&rsquo;ll use <strong>Certbot</strong> to get a free certificate from <strong>Let&rsquo;s Encrypt</strong>
+    and auto-configure Apache.</p>
+
+  <div class="ref-back">On our class Azure setup, <strong>port 443 is already open</strong> at the network level
+    &mdash; you don&rsquo;t have access to the Azure Networking settings, and you don&rsquo;t need it. All the work
+    is on your server.</div>
+
+  <h3>Step 3.1 &mdash; Create and install your certificate</h3>
+  <div class="pill-row"><span class="pill pill-ssh">SSH &bull; Azure VM</span> <span class="pill pill-browser">Browser</span></div>
+  <p>Follow the tutorial <a href="ssl-tutorial.html"><strong>Add SSL to Your Azure Server</strong></a> from start to
+    finish. It explains what a certificate is and what Certbot creates, then walks you through:</p>
+  <ol>
+    <li>telling Apache its name (<code>ServerName</code>);</li>
+    <li>installing Certbot and getting your Let&rsquo;s Encrypt certificate (it also sets up the http &rarr; https redirect);</li>
+    <li>looking at what was installed;</li>
+    <li>checking that it renews itself.</li>
+  </ol>
+
+  <h3>Step 3.2 &mdash; Check your HTTPS</h3>
+  <div class="pill-row"><span class="pill pill-browser">Browser</span> <span class="pill pill-ssh">SSH &bull; Azure VM</span></div>
+  <div class="checkpoint">
+    <ul>
+      <li><code>https://yourFQDN/iit/</code> shows a padlock: issued to your FQDN by Let&rsquo;s Encrypt</li>
+      <li><code>http://yourFQDN</code> and <code>http://yourFQDN/iit/</code> redirect to <code>https://</code></li>
+      <li><code>sudo certbot renew --dry-run</code> says &ldquo;all simulated renewals succeeded&rdquo;</li>
+    </ul>
+  </div>
+
+  <div class="ai-prompt">
+    <div class="ai-prompt-header">
+      <span class="ai-prompt-label">Try with AI</span>
+    </div>
+    <p>If Certbot fails, give the AI the exact facts (the tutorial&rsquo;s &ldquo;If something goes wrong&rdquo; list covers the usual three):</p>
+    <span class="ai-quote">&ldquo;certbot --apache -d [yourFQDN] failed with [paste the exact error]. Ubuntu 22.04, Apache2, port 80 and 443 are open on Azure. What should I check?&rdquo;</span>
+  </div>
+
+  <div class="warning">Your VM must be <strong>running</strong> for auto-renewal to work. If your VM is stopped
+    when the certificate expires (90 days), you&rsquo;ll need to start it and run
+    <code>sudo certbot renew</code> manually.</div>
+
+  <div class="page-nav">
+    <a href="part2-security.html">&larr; Part 2: Security</a>
+    <a href="part4-autodeploy.html">Part 4: Auto-Deploy &rarr;</a>
+  </div>
+
+  <script src="tabs.js"></script>
+</body>
+</html>

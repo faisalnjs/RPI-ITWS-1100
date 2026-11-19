@@ -104,5 +104,12 @@
       <description>Build dynamic web application with PHP and MySQL database integration.</description>
       <pubDate>Thu, 12 Nov 2026 14:11:00 EDT</pubDate>
     </item>
+    <item>
+      <title>Lab 10 - Bringing It All Home</title>
+      <link>https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab10</link>
+      <guid isPermaLink="true">https://nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab10</guid>
+      <description>Publish the website publicly with SSL and workflows.</description>
+      <pubDate>Thu, 19 Nov 2026 12:48:00 EDT</pubDate>
+    </item>
   </channel>
 </rss>

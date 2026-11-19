@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteRule ^lab0/?(.*)$ /lab00/$1 [R=301,L]
+RewriteRule ^lab1/?(.*)$ /lab01/$1 [R=301,L]
+RewriteRule ^lab2/?(.*)$ /lab02/$1 [R=301,L]
+RewriteRule ^lab3/?(.*)$ /lab03/$1 [R=301,L]
+RewriteRule ^lab4/?(.*)$ /lab04/$1 [R=301,L]
+RewriteRule ^lab5/?(.*)$ /lab05/$1 [R=301,L]
+RewriteRule ^lab6/?(.*)$ /lab06/$1 [R=301,L]
+RewriteRule ^lab7/?(.*)$ /lab07/$1 [R=301,L]
+RewriteRule ^lab8/?(.*)$ /lab08/$1 [R=301,L]
+RewriteRule ^lab9/?(.*)$ /lab09/$1 [R=301,L]
