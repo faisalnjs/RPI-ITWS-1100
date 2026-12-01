@@ -1,5 +1,5 @@
 <?php
-$configFile = dirname(__DIR__) . '/includes/config.inc.php';
+$configFile = 'includes/config.inc.php';
 if (!file_exists($configFile)) {
    http_response_code(500);
    exit('Missing includes/config.inc.php.');
