@@ -118,7 +118,11 @@ try {
    </header>
 
    <main id="main-content">
-      <h1>Project Admin</h1>
+      <div class="group">
+         <img src="/iit/shared/itws.png" alt="RPI Logo" />
+         <h1>Project Admin</h1>
+         <b>ITWS 1100</b>
+      </div>
       <?php if ($message !== '') { ?>
          <p role="status"><?= h($message) ?></p>
       <?php } ?>
@@ -180,7 +184,7 @@ try {
                      <th scope="col">Description</th>
                      <th scope="col">Path</th>
                      <th scope="col">Date</th>
-                     <th scope="col">Protected</th>
+                     <th scope="col">Secure</th>
                      <th scope="col"><span class="visually-hidden">Actions</span></th>
                   </tr>
                </thead>
@@ -191,11 +195,11 @@ try {
                         <td><?= h($project['description']) ?></td>
                         <td><?= h($project['url']) ?></td>
                         <td><?= h($project['date']) ?></td>
-                        <td><?= (int) $project['secure'] === 1 ? 'Yes' : 'No' ?></td>
+                        <td><?= (int) $project['secure'] === 1 ? '🔒' : '' ?></td>
                         <td>
                            <form method="post" action="index.php">
                               <input type="hidden" name="number" value="<?= h($project['number']) ?>">
-                              <button type="submit" name="action" value="delete">Delete<span class="visually-hidden"> <?= h($project['number']) ?></span></button>
+                              <button type="submit" name="action" value="delete">Delete</button>
                            </form>
                         </td>
                      </tr>
