@@ -206,7 +206,7 @@ try {
       </section>
    </main>
    <footer>
-      <p>&copy; 2026 <a href="/iit/contact.xml">Faisal Nageer</a>. All rights reserved. <a href="/admin">Log in</a>.</p>
+      <p>&copy; 2026 <a href="/iit/contact.xml">Faisal Nageer</a>. All rights reserved. <a href="/iit/admin">Log in</a>.</p>
    </footer>
    <script src="/iit/shared/script.js"></script>
 </body>
