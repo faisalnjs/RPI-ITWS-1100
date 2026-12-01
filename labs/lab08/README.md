@@ -3,7 +3,7 @@
 JSON & AJAX
 Data-driven pages with JSON, AJAX, and live weather.
 
-HTML Page: [nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab08/lab8.html](/iit/labs/lab08/lab8.html)
+HTML Page: [nageefrpi.eastus.cloudapp.azure.com/iit/labs/lab08/lab08.html](/iit/labs/lab08/lab08.html)
 
 Lab 8 focuses on incorporating JavaScript's `fetch` function and AJAX to get external information and load it onto the page. It also encourages creating project management structure on GitHub, useful when collaborating with others on larger project such as open-source projects on GitHub or through workspaces that use large codebases. It instills good practice with using public APIs and not publishing API keys directly to the repository. Encourages adding manually triggered effects to the page.
 

@@ -127,7 +127,7 @@ header a.active {
 button {
     padding: 0.5em 0.75em;
     background: var(--surface-color);
-    border: 1px solid var(--muted-color);
+    border: 1px solid var(--surface-hover-color);
     border-radius: 0.35em;
     color: var(--text-color);
     cursor: pointer;
@@ -136,6 +136,7 @@ button {
 
 button:hover {
     background: var(--surface-hover-color);
+    border-color: var(--text-color);
 }
 
 a:focus-visible,
@@ -212,7 +213,7 @@ img {
     flex-direction: column;
     align-items: center;
     gap: 0.75em;
-    max-width: 50em;
+    max-width: 75em;
     text-align: center;
 }
 
@@ -368,6 +369,51 @@ ul {
     opacity: 0;
     margin-left: -1em;
     transition: all 0.2s ease-in-out;
+}
+
+p[role="status"] {
+    display: flex;
+    padding: 20px;
+    width: 100%;
+    max-width: 75em;
+    background: var(--surface-color);
+    border-left: 4px solid var(--text-color);
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 75em;
+    gap: 0.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+form input,
+form textarea {
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--surface-hover-color);
+    padding: 0.5em 0.75em;
+    border-radius: 0.35em;
+    outline: none;
+    margin-top: 0.5em;
+}
+
+form input:not([type="checkbox"]),
+form textarea {
+    width: 100%;
+}
+
+table th,
+table td {
+    text-align: left;
+    padding-right: 1em;
 }
 
 @media (max-width: 40em) {
