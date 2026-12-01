@@ -40,7 +40,7 @@ try {
          $date = trim($_POST['date'] ?? '');
          $secure = isset($_POST['secure']) ? (string) $_POST['secure'] : '0';
 
-         if ($number === '') 
+         if ($number === '') {
             $errors['number'] = 'Project number may not be blank.';
          } elseif (strlen($number) > 256) {
             $errors['number'] = 'Project number must be 256 characters or fewer.';
