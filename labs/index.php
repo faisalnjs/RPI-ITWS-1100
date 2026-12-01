@@ -44,6 +44,11 @@ $projects = $conn->query($sql);
     </nav>
   </header>
   <main id="main-content">
+    <div class="group">
+      <img src="/iit/shared/itws.png" alt="RPI Logo" />
+      <h1>Labs</h1>
+      <b>ITWS 1100</b>
+    </div>
     <?php
     if ($projects->num_rows > 0) {
       echo '<div class="group">
