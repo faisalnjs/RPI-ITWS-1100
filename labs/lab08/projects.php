@@ -53,10 +53,10 @@ $projects = $conn->query($sql);
         echo '<h2>' . h($row["number"]) . ': ' . h($row["name"]) . (isset($row["secure"]) && $row["secure"] === "1" ? ' 🔒' : '') . '</h2>';
         echo '<p>' . h($row["description"]) . '</p>';
         echo '<a href="/' . h($row["url"]) . (isset($row["secure"]) && $row["secure"] === "1" ? ' title="Password required"' : '') . '"><button>View Project</button></a>';
-        echo '</div>
-      </div>';
+        echo '</div>';
       }
-      echo '</div>';
+      echo '</div>
+      </div>';
     } else {
       echo '<p id="loading-message">No projects found.</p>';
     }
