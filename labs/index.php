@@ -55,7 +55,7 @@ $projects = $conn->query($sql);
       <div class="items">';
       while ($row = $projects->fetch_assoc()) {
         echo '<a href="/' . h($row["url"]) . '"' . (isset($row["secure"]) && $row["secure"] === "1" ? ' title="Password required"' : '') . ' class="item card">';
-        echo '<span class="lab-number">Lab ' . h($row["number"]) . '</span>';
+        echo '<span class="lab-number">' . h($row["number"]) . '</span>';
         echo '<h3 class="lab-title">' . h($row["name"]) . (isset($row["secure"]) && $row["secure"] === "1" ? ' 🔒' : '') . '</h3>';
         echo '<p class="lab-description">' . h($row["description"]) . '</p>';
         echo '</a>';
